@@ -1,22 +1,19 @@
 package net.xanthian.vsas.renderer.arrows;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.ProjectileEntityRenderer;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.CherryArrowEntity;
 
-@Environment(EnvType.CLIENT)
-public class CherryArrowRender extends ProjectileEntityRenderer<CherryArrowEntity> {
-    public static final Identifier TEXTURE = new Identifier("vsas:textures/entity/arrows/cherry_arrow.png");
+public class CherryArrowRender extends ArrowRenderer<CherryArrowEntity> {
+    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/cherry_arrow.png");
 
-    public CherryArrowRender(EntityRendererFactory.Context context) {
+    public CherryArrowRender(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public Identifier getTexture(CherryArrowEntity entity) {
+    public ResourceLocation getTextureLocation(CherryArrowEntity entity) {
         return TEXTURE;
     }
 }

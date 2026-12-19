@@ -1,18 +1,17 @@
 package net.xanthian.vsas.items;
 
 import com.google.common.collect.Maps;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.itemtypes.VariantFishingRodItem;
 
 import java.util.Map;
 
 public class FishingRods {
 
-    public static Map<Identifier, Item> MOD_FISHING_RODS = Maps.newHashMap();
+    public static Map<ResourceLocation, Item> MOD_FISHING_RODS = Maps.newHashMap();
 
     public static final Item ACACIA_FISHING_ROD = registerItem("fishingrods/acacia_fishing_rod", new VariantFishingRodItem());
     public static final Item BAMBOO_FISHING_ROD = registerItem("fishingrods/bamboo_fishing_rod", new VariantFishingRodItem());
@@ -27,9 +26,9 @@ public class FishingRods {
     public static final Item WARPED_FISHING_ROD = registerItem("fishingrods/warped_fishing_rod", new VariantFishingRodItem());
 
     private static Item registerItem(String name, Item item) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
         MOD_FISHING_RODS.put(identifier, item);
-        return Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
     }
 
     public static void registerFishingRodItems() {

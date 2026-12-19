@@ -1,13 +1,14 @@
 package net.xanthian.vsas;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.block.Block;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.item.Item;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.entity.EntityInit;
 import net.xanthian.vsas.items.Bows;
@@ -18,11 +19,31 @@ import net.xanthian.vsas.renderer.arrows.*;
 
 import static net.xanthian.vsas.renderer.VariantItemsClientRenderer.*;
 
-@Environment(EnvType.CLIENT)
-public class ClientInitialise implements ClientModInitializer {
+@Mod.EventBusSubscriber(modid = Initialise.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public class ClientInitialise {
 
-    @Override
-    public void onInitializeClient() {
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(EntityInit.ACACIA_ARROW, AcaciaArrowRender::new);
+        event.registerEntityRenderer(EntityInit.BAMBOO_ARROW, BambooArrowRender::new);
+        event.registerEntityRenderer(EntityInit.BIRCH_ARROW, BirchArrowRender::new);
+        event.registerEntityRenderer(EntityInit.CHERRY_ARROW, CherryArrowRender::new);
+        event.registerEntityRenderer(EntityInit.CRIMSON_ARROW, CrimsonArrowRender::new);
+        event.registerEntityRenderer(EntityInit.DARK_OAK_ARROW, DarkOakArrowRender::new);
+        event.registerEntityRenderer(EntityInit.JUNGLE_ARROW, JungleArrowRender::new);
+        event.registerEntityRenderer(EntityInit.OAK_ARROW, OakArrowRender::new);
+        event.registerEntityRenderer(EntityInit.MANGROVE_ARROW, MangroveArrowRender::new);
+        event.registerEntityRenderer(EntityInit.WARPED_ARROW, WarpedArrowRender::new);
+    }
+
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(ClientInitialise::initialiseClient);
+    }
+
+    // Render layers are set here rather than in the models so that resource packs replacing the models still work.
+    @SuppressWarnings("removal")
+    private static void initialiseClient() {
 
         for (Item bows : Bows.MOD_BOWS.values()) {
             registerBowPredicates(bows);
@@ -34,78 +55,67 @@ public class ClientInitialise implements ClientModInitializer {
             registerCrossbowPredicates(crossbows);
         }
 
-        EntityRendererRegistry.register(EntityInit.ACACIA_ARROW, AcaciaArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.BAMBOO_ARROW, BambooArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.BIRCH_ARROW, BirchArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.CHERRY_ARROW, CherryArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.CRIMSON_ARROW, CrimsonArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.DARK_OAK_ARROW, DarkOakArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.JUNGLE_ARROW, JungleArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.OAK_ARROW, OakArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.MANGROVE_ARROW, MangroveArrowRender::new);
-        EntityRendererRegistry.register(EntityInit.WARPED_ARROW, WarpedArrowRender::new);
-
         for (Item rods : FishingRods.MOD_FISHING_RODS.values()) {
             registerRodPredicates(rods);
         }
 
         for (Block ladders : Ladders.MOD_LADDERS.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(ladders, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(ladders, RenderType.cutout());
         }
 
         for (Block levers : Levers.MOD_LEVERS.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(levers, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(levers, RenderType.cutout());
         }
 
         for (Block grindstones : Grindstones.MOD_GRINDSTONES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(grindstones, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(grindstones, RenderType.cutout());
         }
 
         for (Block campfires : Campfires.MOD_CAMPFIRES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(campfires, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(campfires, RenderType.cutout());
         }
 
         for (Block campfires : SoulCampfires.MOD_SOUL_CAMPFIRES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(campfires, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(campfires, RenderType.cutout());
         }
 
         for (Block rails : ActivatorRails.MOD_ACTIVATOR_RAILS.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(rails, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(rails, RenderType.cutout());
         }
 
         for (Block rails : DetectorRails.MOD_DETECTOR_RAILS.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(rails, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(rails, RenderType.cutout());
         }
 
         for (Block rails : PoweredRails.MOD_POWERED_RAILS.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(rails, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(rails, RenderType.cutout());
         }
 
         for (Block rails : Rails.MOD_RAILS.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(rails, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(rails, RenderType.cutout());
         }
 
         for (Block redstonetorch : RedstoneTorches.MOD_REDSTONE_TORCHES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(redstonetorch, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(redstonetorch, RenderType.cutout());
         }
 
         for (Block soultorch : SoulTorches.MOD_SOUL_TORCHES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(soultorch, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(soultorch, RenderType.cutout());
         }
 
         for (Block torch : Torches.MOD_TORCHES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(torch, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(torch, RenderType.cutout());
         }
         for (Block redstonetorch : RedstoneTorches.MOD_REDSTONE_WALL_TORCHES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(redstonetorch, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(redstonetorch, RenderType.cutout());
         }
 
         for (Block soultorch : SoulTorches.MOD_SOUL_WALL_TORCHES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(soultorch, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(soultorch, RenderType.cutout());
         }
 
         for (Block torch : Torches.MOD_WALL_TORCHES.values()) {
-            BlockRenderLayerMap.INSTANCE.putBlock(torch, RenderLayer.getCutout());
+            ItemBlockRenderTypes.setRenderLayer(torch, RenderType.cutout());
         }
     }
 }

@@ -1,16 +1,25 @@
 package net.xanthian.vsas.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.enums.WallMountLocation;
-import net.minecraft.data.client.*;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Direction;
+import net.minecraft.core.Direction;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.models.BlockModelGenerators;
+import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.PropertyDispatch;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
+import net.minecraft.data.models.model.ModelLocationUtils;
+import net.minecraft.data.models.model.ModelTemplate;
+import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TextureMapping;
+import net.minecraft.data.models.model.TextureSlot;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
 import net.xanthian.vsas.util.ModModel;
@@ -18,26 +27,26 @@ import net.xanthian.vsas.util.ModTextureKey;
 
 import java.util.Optional;
 
-import static net.minecraft.data.client.BlockStateModelGenerator.*;
+import static net.minecraft.data.models.BlockModelGenerators.*;
 
-public class ModelGenerator extends FabricModelProvider {
-    public ModelGenerator(FabricDataOutput output) {
+public class ModelGenerator extends ModModelProvider {
+    public ModelGenerator(PackOutput output) {
         super(output);
     }
 
-    public static Identifier getMCBlockId(String id) {
-        return new Identifier(id);
+    public static ResourceLocation getMCBlockId(String id) {
+        return new ResourceLocation(id);
     }
 
     @Override
-    public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
+    protected void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
 
         for (Block rail : ActivatorRails.MOD_ACTIVATOR_RAILS.values()) {
-            blockStateModelGenerator.registerStraightRail(rail);
+            blockStateModelGenerator.createActiveRail(rail);
         }
 
         for (Block rail : DetectorRails.MOD_DETECTOR_RAILS.values()) {
-            blockStateModelGenerator.registerStraightRail(rail);
+            blockStateModelGenerator.createActiveRail(rail);
         }
 
         for (Block campfires : Campfires.MOD_CAMPFIRES.values()) {
@@ -71,11 +80,11 @@ public class ModelGenerator extends FabricModelProvider {
         }
 
         for (Block rail : PoweredRails.MOD_POWERED_RAILS.values()) {
-            blockStateModelGenerator.registerStraightRail(rail);
+            blockStateModelGenerator.createActiveRail(rail);
         }
 
         for (Block rail : Rails.MOD_RAILS.values()) {
-            blockStateModelGenerator.registerTurnableRail(rail);
+            blockStateModelGenerator.createPassiveRail(rail);
         }
 
         createRedstoneTorch(blockStateModelGenerator, RedstoneTorches.ACACIA_REDSTONE_TORCH, RedstoneTorches.WALL_ACACIA_REDSTONE_TORCH);
@@ -100,38 +109,38 @@ public class ModelGenerator extends FabricModelProvider {
         createSoulCampfire(blockStateModelGenerator, SoulCampfires.SPRUCE_SOUL_CAMPFIRE, Campfires.SPRUCE_CAMPFIRE);
         createSoulCampfire(blockStateModelGenerator, SoulCampfires.WARPED_SOUL_CAMPFIRE, Campfires.WARPED_CAMPFIRE);
 
-        blockStateModelGenerator.registerTorch(SoulTorches.ACACIA_SOUL_TORCH, SoulTorches.WALL_ACACIA_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.BAMBOO_SOUL_TORCH, SoulTorches.WALL_BAMBOO_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.BIRCH_SOUL_TORCH, SoulTorches.WALL_BIRCH_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.CHERRY_SOUL_TORCH, SoulTorches.WALL_CHERRY_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.CRIMSON_SOUL_TORCH, SoulTorches.WALL_CRIMSON_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.DARK_OAK_SOUL_TORCH, SoulTorches.WALL_DARK_OAK_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.JUNGLE_SOUL_TORCH, SoulTorches.WALL_JUNGLE_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.MANGROVE_SOUL_TORCH, SoulTorches.WALL_MANGROVE_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.SPRUCE_SOUL_TORCH, SoulTorches.WALL_SPRUCE_SOUL_TORCH);
-        blockStateModelGenerator.registerTorch(SoulTorches.WARPED_SOUL_TORCH, SoulTorches.WALL_WARPED_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.ACACIA_SOUL_TORCH, SoulTorches.WALL_ACACIA_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.BAMBOO_SOUL_TORCH, SoulTorches.WALL_BAMBOO_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.BIRCH_SOUL_TORCH, SoulTorches.WALL_BIRCH_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.CHERRY_SOUL_TORCH, SoulTorches.WALL_CHERRY_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.CRIMSON_SOUL_TORCH, SoulTorches.WALL_CRIMSON_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.DARK_OAK_SOUL_TORCH, SoulTorches.WALL_DARK_OAK_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.JUNGLE_SOUL_TORCH, SoulTorches.WALL_JUNGLE_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.MANGROVE_SOUL_TORCH, SoulTorches.WALL_MANGROVE_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.SPRUCE_SOUL_TORCH, SoulTorches.WALL_SPRUCE_SOUL_TORCH);
+        blockStateModelGenerator.createNormalTorch(SoulTorches.WARPED_SOUL_TORCH, SoulTorches.WALL_WARPED_SOUL_TORCH);
 
-        blockStateModelGenerator.registerTorch(Torches.ACACIA_TORCH, Torches.WALL_ACACIA_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.BAMBOO_TORCH, Torches.WALL_BAMBOO_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.BIRCH_TORCH, Torches.WALL_BIRCH_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.CHERRY_TORCH, Torches.WALL_CHERRY_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.CRIMSON_TORCH, Torches.WALL_CRIMSON_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.DARK_OAK_TORCH, Torches.WALL_DARK_OAK_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.JUNGLE_TORCH, Torches.WALL_JUNGLE_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.MANGROVE_TORCH, Torches.WALL_MANGROVE_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.SPRUCE_TORCH, Torches.WALL_SPRUCE_TORCH);
-        blockStateModelGenerator.registerTorch(Torches.WARPED_TORCH, Torches.WALL_WARPED_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.ACACIA_TORCH, Torches.WALL_ACACIA_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.BAMBOO_TORCH, Torches.WALL_BAMBOO_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.BIRCH_TORCH, Torches.WALL_BIRCH_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.CHERRY_TORCH, Torches.WALL_CHERRY_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.CRIMSON_TORCH, Torches.WALL_CRIMSON_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.DARK_OAK_TORCH, Torches.WALL_DARK_OAK_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.JUNGLE_TORCH, Torches.WALL_JUNGLE_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.MANGROVE_TORCH, Torches.WALL_MANGROVE_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.SPRUCE_TORCH, Torches.WALL_SPRUCE_TORCH);
+        blockStateModelGenerator.createNormalTorch(Torches.WARPED_TORCH, Torches.WALL_WARPED_TORCH);
     }
 
     @Override
-    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
+    protected void generateItemModels(ItemModelGenerators itemModelGenerator) {
 
         for (Item arrows : Arrows.MOD_ARROWS.values()) {
-            itemModelGenerator.register(arrows, Models.GENERATED);
+            itemModelGenerator.generateFlatItem(arrows, ModelTemplates.FLAT_ITEM);
         }
 
         for (Item axes : Axes.MOD_AXES.values()) {
-            itemModelGenerator.register(axes, Models.HANDHELD);
+            itemModelGenerator.generateFlatItem(axes, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
 
         for (Item bows : Bows.MOD_BOWS.values()) {
@@ -143,194 +152,194 @@ public class ModelGenerator extends FabricModelProvider {
         }
 
         for (Item hoes : Hoes.MOD_HOES.values()) {
-            itemModelGenerator.register(hoes, Models.HANDHELD);
+            itemModelGenerator.generateFlatItem(hoes, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
 
         for (Item onastick : OnAStick.ONASTICK.values()) {
-            itemModelGenerator.register(onastick, Models.HANDHELD_ROD);
+            itemModelGenerator.generateFlatItem(onastick, ModelTemplates.FLAT_HANDHELD_ROD_ITEM);
         }
 
         for (Item pickaxes : Pickaxes.MOD_PICKAXES.values()) {
-            itemModelGenerator.register(pickaxes, Models.HANDHELD);
+            itemModelGenerator.generateFlatItem(pickaxes, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
 
         for (Item shovels : Shovels.MOD_SHOVELS.values()) {
-            itemModelGenerator.register(shovels, Models.HANDHELD);
+            itemModelGenerator.generateFlatItem(shovels, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
 
         for (Item sticks : Sticks.MOD_STICKS.values()) {
-            itemModelGenerator.register(sticks, Models.HANDHELD);
+            itemModelGenerator.generateFlatItem(sticks, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
 
         for (Item swords : Swords.MOD_SWORDS.values()) {
-            itemModelGenerator.register(swords, Models.HANDHELD);
+            itemModelGenerator.generateFlatItem(swords, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
     }
 
-    public final void createGrindstone(BlockStateModelGenerator blockStateModelGenerator, Block block, Block log) {
-        TextureMap textureMap = TextureMap.of(
-                        ModTextureKey.PIVOT, TextureMap.getSubId(block, "_pivot"))
+    public final void createGrindstone(BlockModelGenerators blockStateModelGenerator, Block block, Block log) {
+        TextureMapping textureMap = TextureMapping.singleSlot(
+                        ModTextureKey.PIVOT, TextureMapping.getBlockTexture(block, "_pivot"))
                 .put(ModTextureKey.ROUND, getMCBlockId("minecraft:block/grindstone_round"))
-                .put(TextureKey.SIDE, getMCBlockId("minecraft:block/grindstone_side"))
-                .put(TextureKey.PARTICLE, getMCBlockId("minecraft:block/grindstone_side"))
-                .put(ModTextureKey.LEG, TextureMap.getId(log));
-        ModModel.GRINDSTONE.upload(block, textureMap, blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block, BlockStateVariant.create()
-                .put(VariantSettings.MODEL, ModelIds.getBlockModelId(block))).coordinate(BlockStateVariantMap.create(Properties.WALL_MOUNT_LOCATION, Properties.HORIZONTAL_FACING).register(WallMountLocation.FLOOR, Direction.NORTH, BlockStateVariant.create()).register(WallMountLocation.FLOOR, Direction.EAST, BlockStateVariant.create()
-                .put(VariantSettings.Y, VariantSettings.Rotation.R90)).register(WallMountLocation.FLOOR, Direction.SOUTH, BlockStateVariant.create()
-                .put(VariantSettings.Y, VariantSettings.Rotation.R180)).register(WallMountLocation.FLOOR, Direction.WEST, BlockStateVariant.create()
-                .put(VariantSettings.Y, VariantSettings.Rotation.R270)).register(WallMountLocation.WALL, Direction.NORTH, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R90)).register(WallMountLocation.WALL, Direction.EAST, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R90)
-                .put(VariantSettings.Y, VariantSettings.Rotation.R90)).register(WallMountLocation.WALL, Direction.SOUTH, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R90)
-                .put(VariantSettings.Y, VariantSettings.Rotation.R180)).register(WallMountLocation.WALL, Direction.WEST, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R90)
-                .put(VariantSettings.Y, VariantSettings.Rotation.R270)).register(WallMountLocation.CEILING, Direction.SOUTH, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R180)).register(WallMountLocation.CEILING, Direction.WEST, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R180).put(VariantSettings.Y, VariantSettings.Rotation.R90)).register(WallMountLocation.CEILING, Direction.NORTH, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R180).put(VariantSettings.Y, VariantSettings.Rotation.R180)).register(WallMountLocation.CEILING, Direction.EAST, BlockStateVariant.create()
-                .put(VariantSettings.X, VariantSettings.Rotation.R180).put(VariantSettings.Y, VariantSettings.Rotation.R270))));
+                .put(TextureSlot.SIDE, getMCBlockId("minecraft:block/grindstone_side"))
+                .put(TextureSlot.PARTICLE, getMCBlockId("minecraft:block/grindstone_side"))
+                .put(ModTextureKey.LEG, TextureMapping.getBlockTexture(log));
+        ModModel.GRINDSTONE.create(block, textureMap, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block, Variant.variant()
+                .with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(block))).with(PropertyDispatch.properties(BlockStateProperties.ATTACH_FACE, BlockStateProperties.HORIZONTAL_FACING).select(AttachFace.FLOOR, Direction.NORTH, Variant.variant()).select(AttachFace.FLOOR, Direction.EAST, Variant.variant()
+                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)).select(AttachFace.FLOOR, Direction.SOUTH, Variant.variant()
+                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180)).select(AttachFace.FLOOR, Direction.WEST, Variant.variant()
+                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270)).select(AttachFace.WALL, Direction.NORTH, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)).select(AttachFace.WALL, Direction.EAST, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
+                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)).select(AttachFace.WALL, Direction.SOUTH, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
+                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180)).select(AttachFace.WALL, Direction.WEST, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
+                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270)).select(AttachFace.CEILING, Direction.SOUTH, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180)).select(AttachFace.CEILING, Direction.WEST, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)).select(AttachFace.CEILING, Direction.NORTH, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180)).select(AttachFace.CEILING, Direction.EAST, Variant.variant()
+                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))));
     }
 
-    public final void createLadder(BlockStateModelGenerator blockStateModelGenerator, Block block, Block planks) {
-        TextureMap textureMap = TextureMap.of(
-                        TextureKey.PARTICLE, TextureMap.getId(planks))
-                .put(TextureKey.TEXTURE, TextureMap.getId(block));
+    public final void createLadder(BlockModelGenerators blockStateModelGenerator, Block block, Block planks) {
+        TextureMapping textureMap = TextureMapping.singleSlot(
+                        TextureSlot.PARTICLE, TextureMapping.getBlockTexture(planks))
+                .put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(block));
         Item item = block.asItem();
         if (item != Items.AIR) {
-            Models.GENERATED.upload(ModelIds.getItemModelId(item), TextureMap.layer0(block), blockStateModelGenerator.modelCollector);
+            ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item), TextureMapping.layer0(block), blockStateModelGenerator.modelOutput);
         }
-        ModModel.LADDER.upload(block, textureMap, blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block, BlockStateVariant.create()
-                .put(VariantSettings.MODEL, ModelIds.getBlockModelId(block))).coordinate(createNorthDefaultHorizontalRotationStates()));
+        ModModel.LADDER.create(block, textureMap, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block, Variant.variant()
+                .with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(block))).with(createHorizontalFacingDispatch()));
     }
 
-    public final void createLever(BlockStateModelGenerator blockStateModelGenerator, Block block) {
-        Identifier identifier = ModelIds.getBlockModelId(block);
-        Identifier identifier2 = ModelIds.getBlockSubModelId(block, "_on");
-        blockStateModelGenerator.registerItemModel(block);
-        TextureMap textureMap = TextureMap.of(
-                        TextureKey.PARTICLE, getMCBlockId("minecraft:block/cobblestone"))
+    public final void createLever(BlockModelGenerators blockStateModelGenerator, Block block) {
+        ResourceLocation identifier = ModelLocationUtils.getModelLocation(block);
+        ResourceLocation identifier2 = ModelLocationUtils.getModelLocation(block, "_on");
+        blockStateModelGenerator.createSimpleFlatItemModel(block);
+        TextureMapping textureMap = TextureMapping.singleSlot(
+                        TextureSlot.PARTICLE, getMCBlockId("minecraft:block/cobblestone"))
                 .put(ModTextureKey.BASE, getMCBlockId("minecraft:block/cobblestone"))
-                .put(ModTextureKey.LEVER, TextureMap.getId(block));
-        ModModel.LEVER.upload(block, textureMap, blockStateModelGenerator.modelCollector);
-        ModModel.LEVER_ON.upload(identifier2, textureMap, blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block)
-                .coordinate(createBooleanModelMap(Properties.POWERED, identifier, identifier2))
-                .coordinate(BlockStateVariantMap.create(Properties.WALL_MOUNT_LOCATION, Properties.HORIZONTAL_FACING)
-                        .register(WallMountLocation.CEILING, Direction.NORTH, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R180)
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R180))
-                        .register(WallMountLocation.CEILING, Direction.EAST, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R180)
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R270))
-                        .register(WallMountLocation.CEILING, Direction.SOUTH, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R180))
-                        .register(WallMountLocation.CEILING, Direction.WEST, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R180)
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R90))
-                        .register(WallMountLocation.FLOOR, Direction.NORTH, BlockStateVariant.create())
-                        .register(WallMountLocation.FLOOR, Direction.EAST, BlockStateVariant.create()
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R90))
-                        .register(WallMountLocation.FLOOR, Direction.SOUTH, BlockStateVariant.create()
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R180))
-                        .register(WallMountLocation.FLOOR, Direction.WEST, BlockStateVariant.create()
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R270))
-                        .register(WallMountLocation.WALL, Direction.NORTH, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R90))
-                        .register(WallMountLocation.WALL, Direction.EAST, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R90)
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R90))
-                        .register(WallMountLocation.WALL, Direction.SOUTH, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R90)
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R180))
-                        .register(WallMountLocation.WALL, Direction.WEST, BlockStateVariant.create()
-                                .put(VariantSettings.X, VariantSettings.Rotation.R90)
-                                .put(VariantSettings.Y, VariantSettings.Rotation.R270))));
+                .put(ModTextureKey.LEVER, TextureMapping.getBlockTexture(block));
+        ModModel.LEVER.create(block, textureMap, blockStateModelGenerator.modelOutput);
+        ModModel.LEVER_ON.create(identifier2, textureMap, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block)
+                .with(createBooleanModelDispatch(BlockStateProperties.POWERED, identifier, identifier2))
+                .with(PropertyDispatch.properties(BlockStateProperties.ATTACH_FACE, BlockStateProperties.HORIZONTAL_FACING)
+                        .select(AttachFace.CEILING, Direction.NORTH, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180)
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                        .select(AttachFace.CEILING, Direction.EAST, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180)
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                        .select(AttachFace.CEILING, Direction.SOUTH, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+                        .select(AttachFace.CEILING, Direction.WEST, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R180)
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                        .select(AttachFace.FLOOR, Direction.NORTH, Variant.variant())
+                        .select(AttachFace.FLOOR, Direction.EAST, Variant.variant()
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                        .select(AttachFace.FLOOR, Direction.SOUTH, Variant.variant()
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                        .select(AttachFace.FLOOR, Direction.WEST, Variant.variant()
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                        .select(AttachFace.WALL, Direction.NORTH, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90))
+                        .select(AttachFace.WALL, Direction.EAST, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                        .select(AttachFace.WALL, Direction.SOUTH, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                        .select(AttachFace.WALL, Direction.WEST, Variant.variant()
+                                .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
+                                .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))));
     }
 
-    public final void createCampfire(BlockStateModelGenerator blockStateModelGenerator, Block block) {
-        Identifier identifier = ModelIds.getBlockSubModelId(block, "_off");
-        TextureMap textureMap = TextureMap.of(
-                        ModTextureKey.LOG, TextureMap.getSubId(block, "_log"))
-                .put(TextureKey.FIRE, getMCBlockId("minecraft:block/campfire_fire"))
-                .put(TextureKey.PARTICLE, TextureMap.getSubId(block, "_log"))
-                .put(TextureKey.LIT_LOG, TextureMap.getSubId(block, "_log_lit"));
-        TextureMap textureMap2 = TextureMap.of(
-                        ModTextureKey.LOG, TextureMap.getSubId(block, "_log"))
-                .put(TextureKey.PARTICLE, TextureMap.getSubId(block, "_log"));
-        Identifier identifier2 = ModModel.CAMPFIRE.upload(block, textureMap, blockStateModelGenerator.modelCollector);
-        ModModel.CAMPFIRE_OFF.upload(identifier, textureMap2, blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.registerItemModel(block.asItem());
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier
-                .create(block).coordinate(createBooleanModelMap(Properties.LIT, identifier2, identifier))
-                .coordinate(createSouthDefaultHorizontalRotationStates()));
+    public final void createCampfire(BlockModelGenerators blockStateModelGenerator, Block block) {
+        ResourceLocation identifier = ModelLocationUtils.getModelLocation(block, "_off");
+        TextureMapping textureMap = TextureMapping.singleSlot(
+                        ModTextureKey.LOG, TextureMapping.getBlockTexture(block, "_log"))
+                .put(TextureSlot.FIRE, getMCBlockId("minecraft:block/campfire_fire"))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block, "_log"))
+                .put(TextureSlot.LIT_LOG, TextureMapping.getBlockTexture(block, "_log_lit"));
+        TextureMapping textureMap2 = TextureMapping.singleSlot(
+                        ModTextureKey.LOG, TextureMapping.getBlockTexture(block, "_log"))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block, "_log"));
+        ResourceLocation identifier2 = ModModel.CAMPFIRE.create(block, textureMap, blockStateModelGenerator.modelOutput);
+        ModModel.CAMPFIRE_OFF.create(identifier, textureMap2, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.createSimpleFlatItemModel(block.asItem());
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator
+                .multiVariant(block).with(createBooleanModelDispatch(BlockStateProperties.LIT, identifier2, identifier))
+                .with(createHorizontalFacingDispatchAlt()));
 
     }
 
-    public final void createSoulCampfire(BlockStateModelGenerator blockStateModelGenerator, Block block, Block block2) {
-        Identifier identifier = ModelIds.getBlockSubModelId(block, "_off");
-        TextureMap textureMap = TextureMap.of(
-                        ModTextureKey.LOG, TextureMap.getSubId(block2, "_log"))
-                .put(TextureKey.FIRE, getMCBlockId("minecraft:block/soul_campfire_fire"))
-                .put(TextureKey.PARTICLE, TextureMap.getSubId(block2, "_log"))
-                .put(TextureKey.LIT_LOG, TextureMap.getSubId(block, "_log_lit"));
-        TextureMap textureMap2 = TextureMap.of(
-                        ModTextureKey.LOG, TextureMap.getSubId(block2, "_log"))
-                .put(TextureKey.PARTICLE, TextureMap.getSubId(block2, "_log"));
-        Identifier identifier2 = ModModel.CAMPFIRE.upload(block, textureMap, blockStateModelGenerator.modelCollector);
-        ModModel.CAMPFIRE_OFF.upload(identifier, textureMap2, blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.registerItemModel(block.asItem());
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier
-                .create(block).coordinate(createBooleanModelMap(Properties.LIT, identifier2, identifier))
-                .coordinate(createSouthDefaultHorizontalRotationStates()));
+    public final void createSoulCampfire(BlockModelGenerators blockStateModelGenerator, Block block, Block block2) {
+        ResourceLocation identifier = ModelLocationUtils.getModelLocation(block, "_off");
+        TextureMapping textureMap = TextureMapping.singleSlot(
+                        ModTextureKey.LOG, TextureMapping.getBlockTexture(block2, "_log"))
+                .put(TextureSlot.FIRE, getMCBlockId("minecraft:block/soul_campfire_fire"))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block2, "_log"))
+                .put(TextureSlot.LIT_LOG, TextureMapping.getBlockTexture(block, "_log_lit"));
+        TextureMapping textureMap2 = TextureMapping.singleSlot(
+                        ModTextureKey.LOG, TextureMapping.getBlockTexture(block2, "_log"))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block2, "_log"));
+        ResourceLocation identifier2 = ModModel.CAMPFIRE.create(block, textureMap, blockStateModelGenerator.modelOutput);
+        ModModel.CAMPFIRE_OFF.create(identifier, textureMap2, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.createSimpleFlatItemModel(block.asItem());
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator
+                .multiVariant(block).with(createBooleanModelDispatch(BlockStateProperties.LIT, identifier2, identifier))
+                .with(createHorizontalFacingDispatchAlt()));
     }
 
-    public final void createRedstoneTorch(BlockStateModelGenerator blockStateModelGenerator, Block block, Block wall) {
-        TextureMap textureMap = TextureMap.torch(block);
-        TextureMap textureMap2 = TextureMap.torch(TextureMap.getSubId(block, "_off"));
-        Identifier identifier = Models.TEMPLATE_TORCH.upload(block, textureMap, blockStateModelGenerator.modelCollector);
-        Identifier identifier2 = Models.TEMPLATE_TORCH.upload(block, "_off", textureMap2, blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(createBooleanModelMap(Properties.LIT, identifier, identifier2)));
-        Identifier identifier3 = Models.TEMPLATE_TORCH_WALL.upload(wall, textureMap, blockStateModelGenerator.modelCollector);
-        Identifier identifier4 = Models.TEMPLATE_TORCH_WALL.upload(wall, "_off", textureMap2, blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(wall).coordinate(createBooleanModelMap(Properties.LIT, identifier3, identifier4)).coordinate(createEastDefaultHorizontalRotationStates()));
-        blockStateModelGenerator.registerItemModel(block);
-        blockStateModelGenerator.excludeFromSimpleItemModelGeneration(wall);
+    public final void createRedstoneTorch(BlockModelGenerators blockStateModelGenerator, Block block, Block wall) {
+        TextureMapping textureMap = TextureMapping.torch(block);
+        TextureMapping textureMap2 = TextureMapping.torch(TextureMapping.getBlockTexture(block, "_off"));
+        ResourceLocation identifier = ModelTemplates.TORCH.create(block, textureMap, blockStateModelGenerator.modelOutput);
+        ResourceLocation identifier2 = ModelTemplates.TORCH.createWithSuffix(block, "_off", textureMap2, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block).with(createBooleanModelDispatch(BlockStateProperties.LIT, identifier, identifier2)));
+        ResourceLocation identifier3 = ModelTemplates.WALL_TORCH.create(wall, textureMap, blockStateModelGenerator.modelOutput);
+        ResourceLocation identifier4 = ModelTemplates.WALL_TORCH.createWithSuffix(wall, "_off", textureMap2, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(wall).with(createBooleanModelDispatch(BlockStateProperties.LIT, identifier3, identifier4)).with(createTorchHorizontalDispatch()));
+        blockStateModelGenerator.createSimpleFlatItemModel(block);
+        blockStateModelGenerator.skipAutoItemBlock(wall);
     }
 
-    public final void createBowItem(ItemModelGenerator itemModelGenerator, Item bow) {
-        Identifier identifier = ModelIds.getItemModelId(bow);
-        Model bowModel = new Model(Optional.of(identifier), Optional.empty(), TextureKey.LAYER0);
-        Identifier identifier0 = ModelIds.getItemSubModelId(bow, "_pulling_0");
-        Identifier identifier1 = ModelIds.getItemSubModelId(bow, "_pulling_1");
-        Identifier identifier2 = ModelIds.getItemSubModelId(bow, "_pulling_2");
-        TextureMap textureMap = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_pulling_0"));
-        TextureMap textureMap1 = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_pulling_1"));
-        TextureMap textureMap2 = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_pulling_2"));
-        bowModel.upload(identifier0, textureMap, itemModelGenerator.writer);
-        bowModel.upload(identifier1, textureMap1, itemModelGenerator.writer);
-        bowModel.upload(identifier2, textureMap2, itemModelGenerator.writer);
+    public final void createBowItem(ItemModelGenerators itemModelGenerator, Item bow) {
+        ResourceLocation identifier = ModelLocationUtils.getModelLocation(bow);
+        ModelTemplate bowModel = new ModelTemplate(Optional.of(identifier), Optional.empty(), TextureSlot.LAYER0);
+        ResourceLocation identifier0 = ModelLocationUtils.getModelLocation(bow, "_pulling_0");
+        ResourceLocation identifier1 = ModelLocationUtils.getModelLocation(bow, "_pulling_1");
+        ResourceLocation identifier2 = ModelLocationUtils.getModelLocation(bow, "_pulling_2");
+        TextureMapping textureMap = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_pulling_0"));
+        TextureMapping textureMap1 = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_pulling_1"));
+        TextureMapping textureMap2 = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_pulling_2"));
+        bowModel.create(identifier0, textureMap, itemModelGenerator.output);
+        bowModel.create(identifier1, textureMap1, itemModelGenerator.output);
+        bowModel.create(identifier2, textureMap2, itemModelGenerator.output);
     }
 
-    public final void createCrossBowItem(ItemModelGenerator itemModelGenerator, Item bow) {
-        Identifier identifier = ModelIds.getItemModelId(bow);
-        Model bowModel = new Model(Optional.of(identifier), Optional.empty(), TextureKey.LAYER0);
-        Identifier identifiera = ModelIds.getItemSubModelId(bow, "_arrow");
-        Identifier identifierf = ModelIds.getItemSubModelId(bow, "_firework");
-        Identifier identifier0 = ModelIds.getItemSubModelId(bow, "_pulling_0");
-        Identifier identifier1 = ModelIds.getItemSubModelId(bow, "_pulling_1");
-        Identifier identifier2 = ModelIds.getItemSubModelId(bow, "_pulling_2");
-        TextureMap textureMapa = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_arrow"));
-        TextureMap textureMapf = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_firework"));
-        TextureMap textureMap0 = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_pulling_0"));
-        TextureMap textureMap1 = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_pulling_1"));
-        TextureMap textureMap2 = TextureMap.of(TextureKey.LAYER0, TextureMap.getSubId(bow, "_pulling_2"));
-        bowModel.upload(identifiera, textureMapa, itemModelGenerator.writer);
-        bowModel.upload(identifierf, textureMapf, itemModelGenerator.writer);
-        bowModel.upload(identifier0, textureMap0, itemModelGenerator.writer);
-        bowModel.upload(identifier1, textureMap1, itemModelGenerator.writer);
-        bowModel.upload(identifier2, textureMap2, itemModelGenerator.writer);
+    public final void createCrossBowItem(ItemModelGenerators itemModelGenerator, Item bow) {
+        ResourceLocation identifier = ModelLocationUtils.getModelLocation(bow);
+        ModelTemplate bowModel = new ModelTemplate(Optional.of(identifier), Optional.empty(), TextureSlot.LAYER0);
+        ResourceLocation identifiera = ModelLocationUtils.getModelLocation(bow, "_arrow");
+        ResourceLocation identifierf = ModelLocationUtils.getModelLocation(bow, "_firework");
+        ResourceLocation identifier0 = ModelLocationUtils.getModelLocation(bow, "_pulling_0");
+        ResourceLocation identifier1 = ModelLocationUtils.getModelLocation(bow, "_pulling_1");
+        ResourceLocation identifier2 = ModelLocationUtils.getModelLocation(bow, "_pulling_2");
+        TextureMapping textureMapa = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_arrow"));
+        TextureMapping textureMapf = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_firework"));
+        TextureMapping textureMap0 = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_pulling_0"));
+        TextureMapping textureMap1 = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_pulling_1"));
+        TextureMapping textureMap2 = TextureMapping.singleSlot(TextureSlot.LAYER0, TextureMapping.getItemTexture(bow, "_pulling_2"));
+        bowModel.create(identifiera, textureMapa, itemModelGenerator.output);
+        bowModel.create(identifierf, textureMapf, itemModelGenerator.output);
+        bowModel.create(identifier0, textureMap0, itemModelGenerator.output);
+        bowModel.create(identifier1, textureMap1, itemModelGenerator.output);
+        bowModel.create(identifier2, textureMap2, itemModelGenerator.output);
     }
 }

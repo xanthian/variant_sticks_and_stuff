@@ -1,15 +1,17 @@
 package net.xanthian.vsas.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.ItemTags;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.common.data.ExistingFileHelper;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
 import net.xanthian.vsas.util.ModItemTags;
@@ -18,242 +20,228 @@ import java.util.concurrent.CompletableFuture;
 
 import static net.xanthian.vsas.Initialise.MOD_ID;
 
-public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
+public class ItemTagGenerator extends ItemTagsProvider {
 
-    private static final TagKey<Item> ARROWS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "arrows"));
-    private static final TagKey<Item> BOWS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "bows"));
-    private static final TagKey<Item> WOODEN_AXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "wooden_axes"));
-    private static final TagKey<Item> STONE_AXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "stone_axes"));
-    private static final TagKey<Item> IRON_AXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "iron_axes"));
-    private static final TagKey<Item> GOLDEN_AXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "golden_axes"));
-    private static final TagKey<Item> DIAMOND_AXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "diamond_axes"));
-    private static final TagKey<Item> NETHERITE_AXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "netherite_axes"));
-    private static final TagKey<Item> BRUSHES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "brushes"));
-    private static final TagKey<Item> CAMPFIRES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "campfires"));
-    private static final TagKey<Item> GRINDSTONES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "grindstones"));
-    private static final TagKey<Item> NETHERITE_HOES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "netherite_hoes"));
-    private static final TagKey<Item> LADDERS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "ladders"));
-    private static final TagKey<Item> LEVERS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "levers"));
-    private static final TagKey<Item> WOODEN_PICKAXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "wooden_pickaxes"));
-    private static final TagKey<Item> STONE_PICKAXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "stone_pickaxes"));
-    private static final TagKey<Item> IRON_PICKAXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "iron_pickaxes"));
-    private static final TagKey<Item> GOLDEN_PICKAXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "golden_pickaxes"));
-    private static final TagKey<Item> DIAMOND_PICKAXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "diamond_pickaxes"));
-    private static final TagKey<Item> NETHERITE_PICKAXES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "netherite_pickaxes"));
-    private static final TagKey<Item> REDSTONE_TORCHES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "redstone_torches"));
-    private static final TagKey<Item> WOODEN_SHOVELS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "wooden_shovels"));
-    private static final TagKey<Item> STONE_SHOVELS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "stone_shovels"));
-    private static final TagKey<Item> IRON_SHOVELS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "iron_shovels"));
-    private static final TagKey<Item> GOLDEN_SHOVELS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "golden_shovels"));
-    private static final TagKey<Item> DIAMOND_SHOVELS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "diamond_shovels"));
-    private static final TagKey<Item> NETHERITE_SHOVELS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "netherite_shovels"));
-    private static final TagKey<Item> SOUL_CAMPFIRES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "soul_campfires"));
-    private static final TagKey<Item> SOUL_TORCHES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "soul_torches"));
-    private static final TagKey<Item> WALL_SOUL_TORCHES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "wall_soul_torches"));
-    private static final TagKey<Item> STONE_SWORDS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "stone_swords"));
-    private static final TagKey<Item> NETHERITE_SWORDS = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "netherite_swords"));
-    private static final TagKey<Item> TORCHES = TagKey.of(Registries.ITEM.getKey(), new Identifier(MOD_ID, "torches"));
+    private static final TagKey<Item> ARROWS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "arrows"));
+    private static final TagKey<Item> BOWS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "bows"));
+    private static final TagKey<Item> WOODEN_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "wooden_axes"));
+    private static final TagKey<Item> STONE_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "stone_axes"));
+    private static final TagKey<Item> IRON_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "iron_axes"));
+    private static final TagKey<Item> GOLDEN_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "golden_axes"));
+    private static final TagKey<Item> DIAMOND_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "diamond_axes"));
+    private static final TagKey<Item> NETHERITE_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "netherite_axes"));
+    private static final TagKey<Item> BRUSHES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "brushes"));
+    private static final TagKey<Item> CAMPFIRES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "campfires"));
+    private static final TagKey<Item> GRINDSTONES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "grindstones"));
+    private static final TagKey<Item> NETHERITE_HOES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "netherite_hoes"));
+    private static final TagKey<Item> LADDERS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "ladders"));
+    private static final TagKey<Item> LEVERS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "levers"));
+    private static final TagKey<Item> WOODEN_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "wooden_pickaxes"));
+    private static final TagKey<Item> STONE_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "stone_pickaxes"));
+    private static final TagKey<Item> IRON_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "iron_pickaxes"));
+    private static final TagKey<Item> GOLDEN_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "golden_pickaxes"));
+    private static final TagKey<Item> DIAMOND_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "diamond_pickaxes"));
+    private static final TagKey<Item> NETHERITE_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "netherite_pickaxes"));
+    private static final TagKey<Item> REDSTONE_TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "redstone_torches"));
+    private static final TagKey<Item> WOODEN_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "wooden_shovels"));
+    private static final TagKey<Item> STONE_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "stone_shovels"));
+    private static final TagKey<Item> IRON_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "iron_shovels"));
+    private static final TagKey<Item> GOLDEN_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "golden_shovels"));
+    private static final TagKey<Item> DIAMOND_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "diamond_shovels"));
+    private static final TagKey<Item> NETHERITE_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "netherite_shovels"));
+    private static final TagKey<Item> SOUL_CAMPFIRES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "soul_campfires"));
+    private static final TagKey<Item> SOUL_TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "soul_torches"));
+    private static final TagKey<Item> WALL_SOUL_TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "wall_soul_torches"));
+    private static final TagKey<Item> STONE_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "stone_swords"));
+    private static final TagKey<Item> NETHERITE_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "netherite_swords"));
+    private static final TagKey<Item> TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation(MOD_ID, "torches"));
 
-    private static final TagKey<Item> ARCHER_AFHA = TagKey.of(Registries.ITEM.getKey(), new Identifier("archers", "auto_fire_hook_attachables"));
-    private static final TagKey<Item> DNDO_ELF_SWORDS = TagKey.of(Registries.ITEM.getKey(), new Identifier("digs_dnd_origins", "elf_melee_weapons"));
-    private static final TagKey<Item> DNDO_DROW_SWORDS = TagKey.of(Registries.ITEM.getKey(), new Identifier("digs_dnd_origins", "drow_melee_weapons"));
-    private static final TagKey<Item> DNDO_ELF_RANGED = TagKey.of(Registries.ITEM.getKey(), new Identifier("digs_dnd_origins", "elf_ranged_weapons"));
-    private static final TagKey<Item> DNDO_DROW_RANGED = TagKey.of(Registries.ITEM.getKey(), new Identifier("digs_dnd_origins", "drow_ranged_weapons"));
-    private static final TagKey<Item> DNDO_DWARF_COMBAT = TagKey.of(Registries.ITEM.getKey(), new Identifier("digs_dnd_origins", "dwarven_combat_training_weapons"));
-    private static final TagKey<Item> EXO_GOLDEN_TOOLS = TagKey.of(Registries.ITEM.getKey(), new Identifier("extraorigins", "golden_tools"));
-    private static final TagKey<Item> EXO_NETHERITE_TOOLS = TagKey.of(Registries.ITEM.getKey(), new Identifier("extraorigins", "netherite_tools"));
-    private static final TagKey<Item> ORIGINS_RANGED = TagKey.of(Registries.ITEM.getKey(), new Identifier("origins:ranged_weapons"));
-    private static final TagKey<Item> RCH_MID = TagKey.of(Registries.ITEM.getKey(), new Identifier("rightclickharvest:mid_tier_hoes"));
+    private static final TagKey<Item> ARCHER_AFHA = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("archers", "auto_fire_hook_attachables"));
+    private static final TagKey<Item> DNDO_ELF_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("digs_dnd_origins", "elf_melee_weapons"));
+    private static final TagKey<Item> DNDO_DROW_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("digs_dnd_origins", "drow_melee_weapons"));
+    private static final TagKey<Item> DNDO_ELF_RANGED = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("digs_dnd_origins", "elf_ranged_weapons"));
+    private static final TagKey<Item> DNDO_DROW_RANGED = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("digs_dnd_origins", "drow_ranged_weapons"));
+    private static final TagKey<Item> DNDO_DWARF_COMBAT = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("digs_dnd_origins", "dwarven_combat_training_weapons"));
+    private static final TagKey<Item> EXO_GOLDEN_TOOLS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("extraorigins", "golden_tools"));
+    private static final TagKey<Item> EXO_NETHERITE_TOOLS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("extraorigins", "netherite_tools"));
+    private static final TagKey<Item> ORIGINS_RANGED = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("origins:ranged_weapons"));
+    private static final TagKey<Item> RCH_MID = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("rightclickharvest:mid_tier_hoes"));
 
-    private static final TagKey<Item> FABRIC_SWORDS = TagKey.of(Registries.ITEM.getKey(), new Identifier("fabric:swords"));
 
-    private static final TagKey<Item> C_AXES = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:tools/axes"));
-    private static final TagKey<Item> C_BOWS = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:bows"));
-    private static final TagKey<Item> C_JOB_SITE = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:villager_job_sites"));
-    private static final TagKey<Item> C_PICKAXES = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:tools/pickaxes"));
-    private static final TagKey<Item> C_SHOVELS = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:tools/shovels"));
-    private static final TagKey<Item> C_TOOLS = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:tools"));
-    private static final TagKey<Item> C_WOOD_STICKS = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:wood_sticks"));
-    private static final TagKey<Item> C_WOODEN_RODS = TagKey.of(Registries.ITEM.getKey(), new Identifier("c:wooden_rods"));
+    private static final TagKey<Item> FORGE_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("forge:tools/axes"));
+    private static final TagKey<Item> FORGE_JOB_SITE = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("forge:villager_job_sites"));
+    private static final TagKey<Item> FORGE_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("forge:tools/pickaxes"));
+    private static final TagKey<Item> FORGE_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("forge:tools/shovels"));
 
-    public ItemTagGenerator(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
-        super(output, registriesFuture);
+    public ItemTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, CompletableFuture<TagLookup<Block>> blockTags, ExistingFileHelper fileHelper) {
+        super(output, registriesFuture, blockTags, MOD_ID, fileHelper);
     }
 
     @Override
-    protected void configure(RegistryWrapper.WrapperLookup arg) {
+    protected void addTags(HolderLookup.Provider arg) {
 
         for (Block block : ActivatorRails.MOD_ACTIVATOR_RAILS.values()) {
-            getOrCreateTagBuilder(ItemTags.RAILS)
+            tag(ItemTags.RAILS)
                     .add(block.asItem());
         }
 
         for (Block block : Campfires.MOD_CAMPFIRES.values()) {
-            getOrCreateTagBuilder(CAMPFIRES)
+            tag(CAMPFIRES)
                     .add(block.asItem());
         }
 
         for (Block block : DetectorRails.MOD_DETECTOR_RAILS.values()) {
-            getOrCreateTagBuilder(ItemTags.RAILS)
+            tag(ItemTags.RAILS)
                     .add(block.asItem());
         }
 
         for (Block block : Grindstones.MOD_GRINDSTONES.values()) {
-            getOrCreateTagBuilder(GRINDSTONES)
+            tag(GRINDSTONES)
                     .add(block.asItem());
         }
 
         for (Block block : Ladders.MOD_LADDERS.values()) {
-            getOrCreateTagBuilder(LADDERS)
+            tag(LADDERS)
                     .add(block.asItem());
         }
 
         for (Block block : PoweredRails.MOD_POWERED_RAILS.values()) {
-            getOrCreateTagBuilder(ItemTags.RAILS)
+            tag(ItemTags.RAILS)
                     .add(block.asItem());
         }
 
         for (Block block : Rails.MOD_RAILS.values()) {
-            getOrCreateTagBuilder(ItemTags.RAILS)
+            tag(ItemTags.RAILS)
                     .add(block.asItem());
         }
 
         for (Block block : RedstoneTorches.MOD_REDSTONE_TORCHES.values()) {
-            getOrCreateTagBuilder(REDSTONE_TORCHES)
+            tag(REDSTONE_TORCHES)
                     .add(block.asItem());
         }
 
         for (Block block : SoulCampfires.MOD_SOUL_CAMPFIRES.values()) {
-            getOrCreateTagBuilder(SOUL_CAMPFIRES)
+            tag(SOUL_CAMPFIRES)
                     .add(block.asItem());
         }
 
         for (Block block : SoulTorches.MOD_SOUL_TORCHES.values()) {
-            getOrCreateTagBuilder(SOUL_TORCHES)
+            tag(SOUL_TORCHES)
                     .add(block.asItem());
         }
         for (Block block : SoulTorches.MOD_SOUL_WALL_TORCHES.values()) {
-            getOrCreateTagBuilder(WALL_SOUL_TORCHES)
+            tag(WALL_SOUL_TORCHES)
                     .add(block.asItem());
         }
 
         for (Block block : Torches.MOD_TORCHES.values()) {
-            getOrCreateTagBuilder(TORCHES)
+            tag(TORCHES)
                     .add(block.asItem());
         }
 
         for (Item item : Arrows.MOD_ARROWS.values()) {
-            getOrCreateTagBuilder(ItemTags.ARROWS)
+            tag(ItemTags.ARROWS)
                     .add(item);
-            getOrCreateTagBuilder(ARROWS)
+            tag(ARROWS)
                     .add(item);
         }
 
         for (Item item : Axes.MOD_AXES.values()) {
-            getOrCreateTagBuilder(C_AXES)
+            tag(FORGE_AXES)
                     .add(item);
-            getOrCreateTagBuilder(C_TOOLS)
+            tag(DNDO_DWARF_COMBAT)
                     .add(item);
-            getOrCreateTagBuilder(DNDO_DWARF_COMBAT)
+            tag(ItemTags.AXES)
                     .add(item);
-            getOrCreateTagBuilder(ItemTags.AXES)
-                    .add(item);
-            getOrCreateTagBuilder(ItemTags.TOOLS)
+            tag(ItemTags.TOOLS)
                     .add(item);
         }
 
         for (Item item : Bows.MOD_BOWS.values()) {
-            getOrCreateTagBuilder(BOWS)
+            tag(BOWS)
                     .add(item);
-            getOrCreateTagBuilder(C_BOWS)
+            tag(Tags.Items.TOOLS_BOWS)
                     .add(item);
-            getOrCreateTagBuilder(ARCHER_AFHA)
+            tag(ARCHER_AFHA)
                     .add(item);
-            getOrCreateTagBuilder(DNDO_ELF_RANGED)
+            tag(DNDO_ELF_RANGED)
                     .add(item);
-            getOrCreateTagBuilder(ORIGINS_RANGED)
+            tag(ORIGINS_RANGED)
                     .add(item);
         }
 
         for (Item item : Brushes.MOD_BRUSHES.values()) {
-            getOrCreateTagBuilder(BRUSHES)
+            tag(BRUSHES)
                     .add(item);
         }
 
         for (Item item : Crossbows.MOD_CROSSBOWS.values()) {
-            getOrCreateTagBuilder(ORIGINS_RANGED)
+            tag(ORIGINS_RANGED)
                     .add(item);
-            getOrCreateTagBuilder(DNDO_DROW_RANGED)
+            tag(DNDO_DROW_RANGED)
                     .add(item);
-            getOrCreateTagBuilder(C_BOWS)
+            tag(Tags.Items.TOOLS_CROSSBOWS)
                     .add(item);
-            getOrCreateTagBuilder(ARCHER_AFHA)
+            tag(ARCHER_AFHA)
+                    .add(item);
+        }
+
+        for (Item item : FishingRods.MOD_FISHING_RODS.values()) {
+            tag(Tags.Items.TOOLS_FISHING_RODS)
                     .add(item);
         }
 
         for (Item item : Hoes.MOD_HOES.values()) {
-            getOrCreateTagBuilder(ItemTags.HOES)
+            tag(ItemTags.HOES)
                     .add(item);
-            getOrCreateTagBuilder(ItemTags.TOOLS)
+            tag(ItemTags.TOOLS)
                     .add(item);
         }
 
         for (Block block : Levers.MOD_LEVERS.values()) {
-            getOrCreateTagBuilder(LEVERS)
+            tag(LEVERS)
                     .add(block.asItem());
         }
 
         for (Item item : Pickaxes.MOD_PICKAXES.values()) {
-            getOrCreateTagBuilder(C_PICKAXES)
+            tag(FORGE_PICKAXES)
                     .add(item);
-            getOrCreateTagBuilder(C_TOOLS)
+            tag(ItemTags.PICKAXES)
                     .add(item);
-            getOrCreateTagBuilder(ItemTags.PICKAXES)
+            tag(ItemTags.CLUSTER_MAX_HARVESTABLES)
                     .add(item);
-            getOrCreateTagBuilder(ItemTags.CLUSTER_MAX_HARVESTABLES)
-                    .add(item);
-            getOrCreateTagBuilder(ItemTags.TOOLS)
+            tag(ItemTags.TOOLS)
                     .add(item);
         }
 
         for (Item item : Shovels.MOD_SHOVELS.values()) {
-            getOrCreateTagBuilder(C_SHOVELS)
+            tag(FORGE_SHOVELS)
                     .add(item);
-            getOrCreateTagBuilder(C_TOOLS)
+            tag(ItemTags.TOOLS)
                     .add(item);
-            getOrCreateTagBuilder(ItemTags.TOOLS)
-                    .add(item);
-            getOrCreateTagBuilder(ItemTags.SHOVELS)
+            tag(ItemTags.SHOVELS)
                     .add(item);
         }
 
         for (Item item : Sticks.MOD_STICKS.values()) {
-            getOrCreateTagBuilder(ModItemTags.STICKS)
+            tag(ModItemTags.STICKS)
                     .add(item);
-            getOrCreateTagBuilder(C_WOOD_STICKS)
-                    .add(item);
-            getOrCreateTagBuilder(C_WOODEN_RODS)
+            tag(Tags.Items.RODS_WOODEN)
                     .add(item);
         }
-        getOrCreateTagBuilder(C_WOOD_STICKS)
-                .add(Items.STICK);
-        getOrCreateTagBuilder(C_WOODEN_RODS)
-                .add(Items.STICK);
 
         for (Item item : Swords.MOD_SWORDS.values()) {
-            getOrCreateTagBuilder(ItemTags.TOOLS)
+            tag(ItemTags.TOOLS)
                     .add(item);
-            getOrCreateTagBuilder(ItemTags.SWORDS)
+            tag(ItemTags.SWORDS)
                     .add(item);
-            getOrCreateTagBuilder(DNDO_ELF_SWORDS)
+            tag(DNDO_ELF_SWORDS)
                     .add(item);
-            getOrCreateTagBuilder(DNDO_DROW_SWORDS)
-                    .add(item);
-            getOrCreateTagBuilder(FABRIC_SWORDS)
+            tag(DNDO_DROW_SWORDS)
                     .add(item);
         }
 
-        getOrCreateTagBuilder(STONE_SWORDS)
+        tag(STONE_SWORDS)
                 .add(Swords.ACACIA_STONE_SWORD)
                 .add(Swords.BAMBOO_STONE_SWORD)
                 .add(Swords.BIRCH_STONE_SWORD)
@@ -265,7 +253,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Swords.SPRUCE_STONE_SWORD)
                 .add(Swords.WARPED_STONE_SWORD);
 
-        getOrCreateTagBuilder(NETHERITE_SWORDS)
+        tag(NETHERITE_SWORDS)
                 .add(Swords.ACACIA_NETHERITE_SWORD)
                 .add(Swords.BAMBOO_NETHERITE_SWORD)
                 .add(Swords.BIRCH_NETHERITE_SWORD)
@@ -277,7 +265,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Swords.SPRUCE_NETHERITE_SWORD)
                 .add(Swords.WARPED_NETHERITE_SWORD);
 
-        getOrCreateTagBuilder(NETHERITE_HOES)
+        tag(NETHERITE_HOES)
                 .add(Hoes.ACACIA_NETHERITE_HOE)
                 .add(Hoes.BAMBOO_NETHERITE_HOE)
                 .add(Hoes.BIRCH_NETHERITE_HOE)
@@ -289,7 +277,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Hoes.SPRUCE_NETHERITE_HOE)
                 .add(Hoes.WARPED_NETHERITE_HOE);
 
-        getOrCreateTagBuilder(WOODEN_PICKAXES)
+        tag(WOODEN_PICKAXES)
                 .add(Pickaxes.ACACIA_WOODEN_PICKAXE)
                 .add(Pickaxes.BAMBOO_WOODEN_PICKAXE)
                 .add(Pickaxes.BIRCH_WOODEN_PICKAXE)
@@ -301,7 +289,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Pickaxes.SPRUCE_WOODEN_PICKAXE)
                 .add(Pickaxes.WARPED_WOODEN_PICKAXE);
 
-        getOrCreateTagBuilder(STONE_PICKAXES)
+        tag(STONE_PICKAXES)
                 .add(Pickaxes.ACACIA_STONE_PICKAXE)
                 .add(Pickaxes.BAMBOO_STONE_PICKAXE)
                 .add(Pickaxes.BIRCH_STONE_PICKAXE)
@@ -313,7 +301,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Pickaxes.SPRUCE_STONE_PICKAXE)
                 .add(Pickaxes.WARPED_STONE_PICKAXE);
 
-        getOrCreateTagBuilder(IRON_PICKAXES)
+        tag(IRON_PICKAXES)
                 .add(Pickaxes.ACACIA_IRON_PICKAXE)
                 .add(Pickaxes.BAMBOO_IRON_PICKAXE)
                 .add(Pickaxes.BIRCH_IRON_PICKAXE)
@@ -325,7 +313,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Pickaxes.SPRUCE_IRON_PICKAXE)
                 .add(Pickaxes.WARPED_IRON_PICKAXE);
 
-        getOrCreateTagBuilder(GOLDEN_PICKAXES)
+        tag(GOLDEN_PICKAXES)
                 .add(Pickaxes.ACACIA_GOLDEN_PICKAXE)
                 .add(Pickaxes.BAMBOO_GOLDEN_PICKAXE)
                 .add(Pickaxes.BIRCH_GOLDEN_PICKAXE)
@@ -337,7 +325,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Pickaxes.SPRUCE_GOLDEN_PICKAXE)
                 .add(Pickaxes.WARPED_GOLDEN_PICKAXE);
 
-        getOrCreateTagBuilder(DIAMOND_PICKAXES)
+        tag(DIAMOND_PICKAXES)
                 .add(Pickaxes.ACACIA_DIAMOND_PICKAXE)
                 .add(Pickaxes.BAMBOO_DIAMOND_PICKAXE)
                 .add(Pickaxes.BIRCH_DIAMOND_PICKAXE)
@@ -349,7 +337,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Pickaxes.SPRUCE_DIAMOND_PICKAXE)
                 .add(Pickaxes.WARPED_DIAMOND_PICKAXE);
 
-        getOrCreateTagBuilder(NETHERITE_PICKAXES)
+        tag(NETHERITE_PICKAXES)
                 .add(Pickaxes.ACACIA_NETHERITE_PICKAXE)
                 .add(Pickaxes.BAMBOO_NETHERITE_PICKAXE)
                 .add(Pickaxes.BIRCH_NETHERITE_PICKAXE)
@@ -361,7 +349,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Pickaxes.SPRUCE_NETHERITE_PICKAXE)
                 .add(Pickaxes.WARPED_NETHERITE_PICKAXE);
 
-        getOrCreateTagBuilder(WOODEN_AXES)
+        tag(WOODEN_AXES)
                 .add(Axes.ACACIA_WOODEN_AXE)
                 .add(Axes.BAMBOO_WOODEN_AXE)
                 .add(Axes.BIRCH_WOODEN_AXE)
@@ -373,7 +361,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Axes.SPRUCE_WOODEN_AXE)
                 .add(Axes.WARPED_WOODEN_AXE);
 
-        getOrCreateTagBuilder(STONE_AXES)
+        tag(STONE_AXES)
                 .add(Axes.ACACIA_STONE_AXE)
                 .add(Axes.BAMBOO_STONE_AXE)
                 .add(Axes.BIRCH_STONE_AXE)
@@ -385,7 +373,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Axes.SPRUCE_STONE_AXE)
                 .add(Axes.WARPED_STONE_AXE);
 
-        getOrCreateTagBuilder(IRON_AXES)
+        tag(IRON_AXES)
                 .add(Axes.ACACIA_IRON_AXE)
                 .add(Axes.BAMBOO_IRON_AXE)
                 .add(Axes.BIRCH_IRON_AXE)
@@ -397,7 +385,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Axes.SPRUCE_IRON_AXE)
                 .add(Axes.WARPED_IRON_AXE);
 
-        getOrCreateTagBuilder(GOLDEN_AXES)
+        tag(GOLDEN_AXES)
                 .add(Axes.ACACIA_GOLDEN_AXE)
                 .add(Axes.BAMBOO_GOLDEN_AXE)
                 .add(Axes.BIRCH_GOLDEN_AXE)
@@ -409,7 +397,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Axes.SPRUCE_GOLDEN_AXE)
                 .add(Axes.WARPED_GOLDEN_AXE);
 
-        getOrCreateTagBuilder(DIAMOND_AXES)
+        tag(DIAMOND_AXES)
                 .add(Axes.ACACIA_DIAMOND_AXE)
                 .add(Axes.BAMBOO_DIAMOND_AXE)
                 .add(Axes.BIRCH_DIAMOND_AXE)
@@ -421,7 +409,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Axes.SPRUCE_DIAMOND_AXE)
                 .add(Axes.WARPED_DIAMOND_AXE);
 
-        getOrCreateTagBuilder(NETHERITE_AXES)
+        tag(NETHERITE_AXES)
                 .add(Axes.ACACIA_NETHERITE_AXE)
                 .add(Axes.BAMBOO_NETHERITE_AXE)
                 .add(Axes.BIRCH_NETHERITE_AXE)
@@ -433,7 +421,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Axes.SPRUCE_NETHERITE_AXE)
                 .add(Axes.WARPED_NETHERITE_AXE);
 
-        getOrCreateTagBuilder(WOODEN_SHOVELS)
+        tag(WOODEN_SHOVELS)
                 .add(Shovels.ACACIA_WOODEN_SHOVEL)
                 .add(Shovels.BAMBOO_WOODEN_SHOVEL)
                 .add(Shovels.BIRCH_WOODEN_SHOVEL)
@@ -445,7 +433,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Shovels.SPRUCE_WOODEN_SHOVEL)
                 .add(Shovels.WARPED_WOODEN_SHOVEL);
 
-        getOrCreateTagBuilder(STONE_SHOVELS)
+        tag(STONE_SHOVELS)
                 .add(Shovels.ACACIA_STONE_SHOVEL)
                 .add(Shovels.BAMBOO_STONE_SHOVEL)
                 .add(Shovels.BIRCH_STONE_SHOVEL)
@@ -457,7 +445,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Shovels.SPRUCE_STONE_SHOVEL)
                 .add(Shovels.WARPED_STONE_SHOVEL);
 
-        getOrCreateTagBuilder(IRON_SHOVELS)
+        tag(IRON_SHOVELS)
                 .add(Shovels.ACACIA_IRON_SHOVEL)
                 .add(Shovels.BAMBOO_IRON_SHOVEL)
                 .add(Shovels.BIRCH_IRON_SHOVEL)
@@ -469,7 +457,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Shovels.SPRUCE_IRON_SHOVEL)
                 .add(Shovels.WARPED_IRON_SHOVEL);
 
-        getOrCreateTagBuilder(GOLDEN_SHOVELS)
+        tag(GOLDEN_SHOVELS)
                 .add(Shovels.ACACIA_GOLDEN_SHOVEL)
                 .add(Shovels.BAMBOO_GOLDEN_SHOVEL)
                 .add(Shovels.BIRCH_GOLDEN_SHOVEL)
@@ -481,7 +469,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Shovels.SPRUCE_GOLDEN_SHOVEL)
                 .add(Shovels.WARPED_GOLDEN_SHOVEL);
 
-        getOrCreateTagBuilder(DIAMOND_SHOVELS)
+        tag(DIAMOND_SHOVELS)
                 .add(Shovels.ACACIA_DIAMOND_SHOVEL)
                 .add(Shovels.BAMBOO_DIAMOND_SHOVEL)
                 .add(Shovels.BIRCH_DIAMOND_SHOVEL)
@@ -493,7 +481,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Shovels.SPRUCE_DIAMOND_SHOVEL)
                 .add(Shovels.WARPED_DIAMOND_SHOVEL);
 
-        getOrCreateTagBuilder(NETHERITE_SHOVELS)
+        tag(NETHERITE_SHOVELS)
                 .add(Shovels.ACACIA_NETHERITE_SHOVEL)
                 .add(Shovels.BAMBOO_NETHERITE_SHOVEL)
                 .add(Shovels.BIRCH_NETHERITE_SHOVEL)
@@ -505,7 +493,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Shovels.SPRUCE_NETHERITE_SHOVEL)
                 .add(Shovels.WARPED_NETHERITE_SHOVEL);
 
-        getOrCreateTagBuilder(RCH_MID)
+        tag(RCH_MID)
                 .add(Hoes.ACACIA_GOLDEN_HOE)
                 .add(Hoes.BAMBOO_GOLDEN_HOE)
                 .add(Hoes.BIRCH_GOLDEN_HOE)
@@ -527,11 +515,11 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Hoes.SPRUCE_DIAMOND_HOE)
                 .add(Hoes.WARPED_DIAMOND_HOE);
 
-        getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD)
+        tag(ItemTags.NON_FLAMMABLE_WOOD)
                 .add(Ladders.CRIMSON_LADDER.asItem())
                 .add(Ladders.WARPED_LADDER.asItem());
 
-        getOrCreateTagBuilder(ItemTags.PIGLIN_LOVED)
+        tag(ItemTags.PIGLIN_LOVED)
                 .addTag(GOLDEN_AXES)
                 .add(Hoes.BIRCH_GOLDEN_HOE)
                 .add(Hoes.CHERRY_GOLDEN_HOE)
@@ -553,16 +541,16 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Swords.SPRUCE_GOLDEN_SWORD)
                 .add(Swords.WARPED_GOLDEN_SWORD);
 
-        getOrCreateTagBuilder(ItemTags.PIGLIN_REPELLENTS)
+        tag(ItemTags.PIGLIN_REPELLENTS)
                 .addTag(SOUL_CAMPFIRES)
                 .addTag(SOUL_TORCHES)
                 .addTag(WALL_SOUL_TORCHES);
 
 
-        getOrCreateTagBuilder(C_JOB_SITE)
+        tag(FORGE_JOB_SITE)
                 .addTag(GRINDSTONES);
 
-        getOrCreateTagBuilder(EXO_GOLDEN_TOOLS)
+        tag(EXO_GOLDEN_TOOLS)
                 .addTag(GOLDEN_AXES)
                 .add(Hoes.ACACIA_GOLDEN_HOE)
                 .add(Hoes.BIRCH_GOLDEN_HOE)
@@ -585,7 +573,7 @@ public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
                 .add(Swords.SPRUCE_GOLDEN_SWORD)
                 .add(Swords.WARPED_GOLDEN_SWORD);
 
-        getOrCreateTagBuilder(EXO_NETHERITE_TOOLS)
+        tag(EXO_NETHERITE_TOOLS)
                 .addTag(NETHERITE_AXES)
                 .add(Hoes.ACACIA_NETHERITE_HOE)
                 .add(Hoes.BIRCH_NETHERITE_HOE)

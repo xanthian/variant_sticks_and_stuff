@@ -1,11 +1,11 @@
 package net.xanthian.vsas.items.itemtypes;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.item.ShovelItem;
-import net.minecraft.item.ToolMaterial;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.Tier;
 
 public class VariantShovelItem extends ShovelItem {
-    public VariantShovelItem(ToolMaterial toolMaterial) {
-        super(toolMaterial, 1.5F, -3F, new FabricItemSettings());
+    public VariantShovelItem(Tier toolMaterial) {
+        super(toolMaterial, 1.5F, -3F, new Item.Properties());
     }
 }

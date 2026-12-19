@@ -1,54 +1,54 @@
 package net.xanthian.vsas.items.itemtypes;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.enchantment.EnchantmentHelper;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.FishingBobberEntity;
-import net.minecraft.item.FishingRodItem;
-import net.minecraft.item.ItemStack;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.stat.Stats;
-import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
-import net.minecraft.world.World;
-import net.minecraft.world.event.GameEvent;
+import net.minecraft.world.item.Item;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public class VariantFishingRodItem extends FishingRodItem {
     public VariantFishingRodItem() {
-        super(new FabricItemSettings().maxDamage(64));
+        super(new Item.Properties().durability(64));
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-        ItemStack itemStack = user.getStackInHand(hand);
+    public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
+        ItemStack itemStack = user.getItemInHand(hand);
         int i;
-        if (user.fishHook != null) {
-            if (!world.isClient) {
-                i = user.fishHook.use(itemStack);
-                itemStack.damage(i, user, (p) -> {
-                    p.sendToolBreakStatus(hand);
+        if (user.fishing != null) {
+            if (!world.isClientSide) {
+                i = user.fishing.retrieve(itemStack);
+                itemStack.hurtAndBreak(i, user, (p) -> {
+                    p.broadcastBreakEvent(hand);
                 });
             }
 
-            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_FISHING_BOBBER_RETRIEVE, SoundCategory.NEUTRAL, 1.0F, 0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F));
-            user.emitGameEvent(GameEvent.ITEM_INTERACT_FINISH);
+            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.NEUTRAL, 1.0F, 0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F));
+            user.gameEvent(GameEvent.ITEM_INTERACT_FINISH);
         } else {
-            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_FISHING_BOBBER_THROW, SoundCategory.NEUTRAL, 0.5F, 0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F));
-            if (!world.isClient) {
-                i = EnchantmentHelper.getLure(itemStack);
-                int j = EnchantmentHelper.getLuckOfTheSea(itemStack);
-                world.spawnEntity(new FishingBobberEntity(user, world, j, i));
+            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F));
+            if (!world.isClientSide) {
+                i = EnchantmentHelper.getFishingSpeedBonus(itemStack);
+                int j = EnchantmentHelper.getFishingLuckBonus(itemStack);
+                world.addFreshEntity(new FishingHook(user, world, j, i));
             }
 
-            user.incrementStat(Stats.USED.getOrCreateStat(this));
-            user.emitGameEvent(GameEvent.ITEM_INTERACT_START);
+            user.awardStat(Stats.ITEM_USED.get(this));
+            user.gameEvent(GameEvent.ITEM_INTERACT_START);
         }
 
-        return TypedActionResult.success(itemStack, world.isClient());
+        return InteractionResultHolder.sidedSuccess(itemStack, world.isClientSide());
     }
 
-    public int getEnchantability() {
+    public int getEnchantmentValue() {
         return 1;
     }
 }

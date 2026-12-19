@@ -1,20 +1,19 @@
 package net.xanthian.vsas.blocks;
 
 import com.google.common.collect.Maps;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.block.Block;
-import net.minecraft.item.BlockItem;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Block;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.blocks.blocktypes.VariantPoweredRailBlock;
 
 import java.util.Map;
 
 public class PoweredRails {
 
-    public static Map<Identifier, Block> MOD_POWERED_RAILS = Maps.newHashMap();
+    public static Map<ResourceLocation, Block> MOD_POWERED_RAILS = Maps.newHashMap();
 
     public static final Block ACACIA_POWERED_RAIL = registerRailBlock("rails/acacia_powered_rail", new VariantPoweredRailBlock());
     public static final Block BAMBOO_POWERED_RAIL = registerRailBlock("rails/bamboo_powered_rail", new VariantPoweredRailBlock());
@@ -28,10 +27,10 @@ public class PoweredRails {
     public static final Block WARPED_POWERED_RAIL = registerRailBlock("rails/warped_powered_rail", new VariantPoweredRailBlock());
 
     private static Block registerRailBlock(String name, Block block) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
-        Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), new BlockItem(block, new FabricItemSettings()));
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
+        Registration.blockItem(new ResourceLocation(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
         MOD_POWERED_RAILS.put(identifier, block);
-        return Registry.register(Registries.BLOCK, new Identifier(Initialise.MOD_ID, name), block);
+        return Registration.block(new ResourceLocation(Initialise.MOD_ID, name), block);
     }
 
     public static void registerPoweredRails() {

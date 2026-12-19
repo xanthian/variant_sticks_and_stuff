@@ -1,103 +1,133 @@
 plugins {
-	id 'fabric-loom' version '1.5-SNAPSHOT'
-	id 'maven-publish'
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.148'
 }
 
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
+def targetLoader = providers.gradleProperty('loader').getOrElse('forge')
+if (!(targetLoader in ['forge', 'neoforge'])) throw new GradleException('loader must be forge or neoforge')
 
-archivesBaseName = project.archives_base_name
 version = project.mod_version
 group = project.maven_group
+base { archivesName = project.archives_base_name }
 
-repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
-	maven { url "https://jitpack.io" }
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+repositories { mavenCentral() }
+
+sourceSets {
+    // Add the generated resources to the main source set
+    main { resources { srcDir 'src/main/generated'; exclude '.cache' } }
+    clientSmoke {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+tasks.register('prepareClientSmoke') {
+    def dir = layout.buildDirectory.dir("client-smoke-${targetLoader}")
+    doLast {
+        def config = dir.get().file('config/fml.toml').asFile
+        config.parentFile.mkdirs()
+        config.text = 'earlyWindowControl = false\n'
+        dir.get().file('smoke-result.txt').asFile.delete()
+    }
+}
+
+legacyForge {
+    enable {
+        if (targetLoader == 'neoforge') neoForgeVersion = "${minecraft_version}-${neoforge_version}"
+        else forgeVersion = "${minecraft_version}-${forge_version}"
+        disableRecompilation = true
+    }
+    mods {
+        vsas { sourceSet sourceSets.main }
+        vsas_test { sourceSet sourceSets.gametest }
+        vsas_client_smoke { sourceSet sourceSets.clientSmoke }
+    }
+    runs {
+        client { client(); loadedMods = [mods.vsas] }
+        server { server(); programArgument '--nogui'; loadedMods = [mods.vsas] }
+        // Regenerates src/main/generated: "gradlew runData"
+        data {
+            data()
+            loadedMods = [mods.vsas]
+            gameDirectory = layout.buildDirectory.dir('datagen').get().asFile
+            programArguments.addAll '--mod', 'vsas', '--all',
+                    '--output', file('src/main/generated').absolutePath,
+                    '--existing', file('src/main/resources').absolutePath
+        }
+        // Loads the client in a hidden window, checks all models and textures, then exits.
+        clientSmoke {
+            client()
+            sourceSet = sourceSets.clientSmoke
+            loadedMods = [mods.vsas, mods.vsas_client_smoke]
+            gameDirectory = layout.buildDirectory.dir("client-smoke-${targetLoader}").get().asFile
+            programArguments.addAll '--width', '1280', '--height', '960', '--mixin.config', 'client-smoke.mixins.json'
+            taskBefore tasks.named('prepareClientSmoke')
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = layout.buildDirectory.dir("gametest-${targetLoader}").get().asFile
+            sourceSet = sourceSets.gametest
+            loadedMods = [mods.vsas, mods.vsas_test]
+            systemProperty 'forge.enabledGameTestNamespaces', 'vsas_test'
+        }
+    }
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-
-	// Mixin Extras
-	include(implementation(annotationProcessor("com.github.llamalad7.mixinextras:mixinextras-fabric:0.2.0-rc.4")))
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // Mixin Extras
+    compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.5'))
+    jarJar(implementation('io.github.llamalad7:mixinextras-forge:0.5.5')) {
+        version { strictly '[0.5.5,)'; prefer '0.5.5' }
+    }
 }
 
-loom {
-	accessWidenerPath = file("src/main/resources/vsas.accesswidener")
-	runs {
-		// This adds a new gradle task that runs the datagen API: "gradlew runDatagen"
-		datagen {
-			inherit server
-			name "Data Generation"
-			vmArg "-Dfabric-api.datagen"
-			vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
-			vmArg "-Dfabric-api.datagen.modid=vsas"
+configurations.clientSmokeAnnotationProcessor.extendsFrom configurations.annotationProcessor
 
-			runDir "build/datagen"
-		}
-	}
-}
-
-// Add the generated resources to the main source set
-sourceSets {
-	main {
-		resources {
-			srcDirs += [
-					'src/main/generated'
-			]
-		}
-	}
+mixin {
+    add sourceSets.clientSmoke, 'client-smoke.refmap.json'
+    add sourceSets.main, 'vsas.refmap.json'
+    config 'vsas.mixins.json'
 }
 
 processResources {
-	inputs.property "version", project.version
-
-	filesMatching("fabric.mod.json") {
-		expand "version": project.version
-	}
-}
-
-tasks.withType(JavaCompile).configureEach {
-	// Minecraft 1.18 (1.18-pre2) upwards uses Java 17.
-	it.options.release = 17
-}
-
-java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
-	withSourcesJar()
+    inputs.property 'mod_version', project.version
+    filesMatching('META-INF/mods.toml') { expand mod_version: project.version }
 }
 
 jar {
-	from("LICENSE") {
-		rename { "${it}_${project.archivesBaseName}"}
-	}
+    manifest.attributes('MixinConfigs': 'vsas.mixins.json', 'Implementation-Version': project.version)
+    from('LICENSE') { rename { "${it}_${project.archives_base_name}" } }
 }
 
-// configure the maven publication
-publishing {
-	publications {
-		mavenJava(MavenPublication) {
-			from components.java
-		}
-	}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+    // Forge deprecates the ResourceLocation constructors early; they are still the normal API on 1.20.1.
+    options.compilerArgs << '-Xlint:-removal'
+}
 
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
+tasks.named('reobfJar').configure { dependsOn tasks.named('compileClientSmokeJava') }
+
+tasks.named('runClientSmoke').configure {
+    def result = layout.buildDirectory.file("client-smoke-${targetLoader}/smoke-result.txt")
+    doLast {
+        def file = result.get().asFile
+        def text = file.exists() ? file.text : 'the client did not reach the title screen'
+        if (!text.startsWith('passed')) throw new GradleException("Client check failed:\n${text}")
+    }
+}
+
+publishing {
+    publications { mavenJava(MavenPublication) { from components.java } }
 }

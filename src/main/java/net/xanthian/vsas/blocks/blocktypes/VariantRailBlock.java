@@ -1,70 +1,70 @@
 package net.xanthian.vsas.blocks.blocktypes;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.minecraft.block.AbstractRailBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.enums.RailShape;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.Properties;
-import net.minecraft.state.property.Property;
-import net.minecraft.util.BlockMirror;
-import net.minecraft.util.BlockRotation;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.BaseRailBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.RailShape;
 
-public class VariantRailBlock extends AbstractRailBlock {
+public class VariantRailBlock extends BaseRailBlock {
     public VariantRailBlock() {
-        super(false, FabricBlockSettings.copyOf(Blocks.RAIL).nonOpaque());
-        this.setDefaultState(this.stateManager.getDefaultState().with(Properties.RAIL_SHAPE, RailShape.NORTH_SOUTH).with(Properties.WATERLOGGED, false));
+        super(false, BlockBehaviour.Properties.copy(Blocks.RAIL).noOcclusion());
+        this.registerDefaultState(this.stateDefinition.any().setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_SOUTH).setValue(BlockStateProperties.WATERLOGGED, false));
     }
 
     @Override
     public Property<RailShape> getShapeProperty() {
-        return Properties.RAIL_SHAPE;
+        return BlockStateProperties.RAIL_SHAPE;
     }
 
     @Override
-    public BlockState rotate(BlockState state, BlockRotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         switch (rotation) {
             case CLOCKWISE_180 -> {
-                return switch (state.get(Properties.RAIL_SHAPE)) {
-                    case ASCENDING_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
-                    case ASCENDING_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
-                    case ASCENDING_NORTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
-                    case ASCENDING_SOUTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
-                    case SOUTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_WEST);
-                    case SOUTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_EAST);
-                    case NORTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_EAST);
-                    case NORTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_WEST);
+                return switch (state.getValue(BlockStateProperties.RAIL_SHAPE)) {
+                    case ASCENDING_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
+                    case ASCENDING_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
+                    case ASCENDING_NORTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
+                    case ASCENDING_SOUTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
+                    case SOUTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_WEST);
+                    case SOUTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_EAST);
+                    case NORTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_EAST);
+                    case NORTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_WEST);
                     default -> state;
                 };
             }
             case COUNTERCLOCKWISE_90 -> {
-                return switch (state.get(Properties.RAIL_SHAPE)) {
-                    case NORTH_SOUTH -> state.with(Properties.RAIL_SHAPE, RailShape.EAST_WEST);
-                    case EAST_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_SOUTH);
-                    case ASCENDING_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
-                    case ASCENDING_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
-                    case ASCENDING_NORTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
-                    case ASCENDING_SOUTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
-                    case SOUTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_EAST);
-                    case SOUTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_EAST);
-                    case NORTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_WEST);
-                    case NORTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_WEST);
+                return switch (state.getValue(BlockStateProperties.RAIL_SHAPE)) {
+                    case NORTH_SOUTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.EAST_WEST);
+                    case EAST_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_SOUTH);
+                    case ASCENDING_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
+                    case ASCENDING_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
+                    case ASCENDING_NORTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
+                    case ASCENDING_SOUTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
+                    case SOUTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_EAST);
+                    case SOUTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_EAST);
+                    case NORTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_WEST);
+                    case NORTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_WEST);
                 };
             }
             case CLOCKWISE_90 -> {
-                return switch (state.get(Properties.RAIL_SHAPE)) {
-                    case NORTH_SOUTH -> state.with(Properties.RAIL_SHAPE, RailShape.EAST_WEST);
-                    case EAST_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_SOUTH);
-                    case ASCENDING_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
-                    case ASCENDING_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
-                    case ASCENDING_NORTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
-                    case ASCENDING_SOUTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
-                    case SOUTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_WEST);
-                    case SOUTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_WEST);
-                    case NORTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_EAST);
-                    case NORTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_EAST);
+                return switch (state.getValue(BlockStateProperties.RAIL_SHAPE)) {
+                    case NORTH_SOUTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.EAST_WEST);
+                    case EAST_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_SOUTH);
+                    case ASCENDING_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
+                    case ASCENDING_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
+                    case ASCENDING_NORTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
+                    case ASCENDING_SOUTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
+                    case SOUTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_WEST);
+                    case SOUTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_WEST);
+                    case NORTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_EAST);
+                    case NORTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_EAST);
                 };
             }
         }
@@ -72,28 +72,28 @@ public class VariantRailBlock extends AbstractRailBlock {
     }
 
     @Override
-    public BlockState mirror(BlockState state, BlockMirror mirror) {
-        RailShape railShape = state.get(Properties.RAIL_SHAPE);
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        RailShape railShape = state.getValue(BlockStateProperties.RAIL_SHAPE);
         switch (mirror) {
             case LEFT_RIGHT -> {
                 return switch (railShape) {
-                    case ASCENDING_NORTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
-                    case ASCENDING_SOUTH -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
-                    case SOUTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_EAST);
-                    case SOUTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_WEST);
-                    case NORTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_WEST);
-                    case NORTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_EAST);
+                    case ASCENDING_NORTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_SOUTH);
+                    case ASCENDING_SOUTH -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_NORTH);
+                    case SOUTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_EAST);
+                    case SOUTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_WEST);
+                    case NORTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_WEST);
+                    case NORTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_EAST);
                     default -> state;
                 };
             }
             case FRONT_BACK -> {
                 return switch (railShape) {
-                    case ASCENDING_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
-                    case ASCENDING_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
-                    case SOUTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_WEST);
-                    case SOUTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.SOUTH_EAST);
-                    case NORTH_WEST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_EAST);
-                    case NORTH_EAST -> state.with(Properties.RAIL_SHAPE, RailShape.NORTH_WEST);
+                    case ASCENDING_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_WEST);
+                    case ASCENDING_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.ASCENDING_EAST);
+                    case SOUTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_WEST);
+                    case SOUTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.SOUTH_EAST);
+                    case NORTH_WEST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_EAST);
+                    case NORTH_EAST -> state.setValue(BlockStateProperties.RAIL_SHAPE, RailShape.NORTH_WEST);
                     default -> state;
                 };
             }
@@ -102,7 +102,7 @@ public class VariantRailBlock extends AbstractRailBlock {
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(Properties.RAIL_SHAPE, Properties.WATERLOGGED);
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(BlockStateProperties.RAIL_SHAPE, BlockStateProperties.WATERLOGGED);
     }
 }

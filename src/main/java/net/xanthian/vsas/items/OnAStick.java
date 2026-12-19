@@ -1,11 +1,10 @@
 package net.xanthian.vsas.items;
 
 import com.google.common.collect.Maps;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.itemtypes.VariantCarrotOnAStickItem;
 import net.xanthian.vsas.items.itemtypes.VariantFungusOnAStickItem;
 
@@ -13,7 +12,7 @@ import java.util.Map;
 
 public class OnAStick {
 
-    public static Map<Identifier, Item> ONASTICK = Maps.newHashMap();
+    public static Map<ResourceLocation, Item> ONASTICK = Maps.newHashMap();
 
     public static final Item ACACIA_CARROT_ON_A_STICK = registerItem("onastick/acacia_carrot_on_a_stick", new VariantCarrotOnAStickItem());
     public static final Item BAMBOO_CARROT_ON_A_STICK = registerItem("onastick/bamboo_carrot_on_a_stick", new VariantCarrotOnAStickItem());
@@ -40,9 +39,9 @@ public class OnAStick {
     public static final Item WARPED_WARPED_FUNGUS_ON_A_STICK = registerItem("onastick/warped_warped_fungus_on_a_stick", new VariantFungusOnAStickItem());
 
     private static Item registerItem(String name, Item item) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
         ONASTICK.put(identifier, item);
-        return Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
     }
 
     public static void registerOnAStickItems() {

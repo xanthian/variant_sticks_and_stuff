@@ -1,10 +1,8 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "betterend"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "betterend"
     }
   ],
   "type": "minecraft:smithing_transform",
@@ -12,7 +10,7 @@
     "item": "betterend:thallasium_ingot"
   },
   "base": {
-    "tag": "c:wood_sticks"
+    "tag": "forge:rods/wooden"
   },
   "result": {
     "item": "betterend:thallasium_sword_handle"

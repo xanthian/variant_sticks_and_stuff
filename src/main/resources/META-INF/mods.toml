@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="vsas"
+version="${mod_version}"
+displayName="Variant Sticks and Stuff"
+authors="Xanthian"
+logoFile="vsas_logo.png"
+description='''Variant Sticks to make variant items'''
+
+[[dependencies.vsas]]
+modId="forge"
+mandatory=true
+versionRange="[47.1,)"
+# Our vanilla recipe overrides must win over the ones Forge ships.
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.vsas]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

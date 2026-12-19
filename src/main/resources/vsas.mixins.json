@@ -3,20 +3,15 @@
   "minVersion": "0.8",
   "package": "net.xanthian.vsas.mixin",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "vsas.refmap.json",
   "mixins": [
-    "AbstractMinecartEntityMixin",
     "BlockEntityTypeMixin",
-    "FishingBobberEntityMixin",
     "GrindstoneScreenHandlerMixin",
     "PigEntityMixin",
-    "PointOfInterestTypesAccessor",
-    "PoweredRailBlockMixin",
     "StriderEntityMixin"
   ],
   "client": [
-    "AbstractClientPlayerEntityMixin",
-    "FishingBobberEntityRendererMixin",
-    "HeldItemRendererMixin"
+    "AbstractClientPlayerEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,10 +1,10 @@
 package net.xanthian.vsas.items.itemtypes;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.item.BrushItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BrushItem;
 
 public class VariantBrushItem extends BrushItem {
     public VariantBrushItem() {
-        super(new FabricItemSettings().maxDamage(64));
+        super(new Item.Properties().durability(64));
     }
 }

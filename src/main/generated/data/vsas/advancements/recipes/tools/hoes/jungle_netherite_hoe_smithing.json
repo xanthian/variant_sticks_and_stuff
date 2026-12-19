@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:hoes/jungle_netherite_hoe_smithing"
+        "recipe": "vsas:hoes/jungle_netherite_hoe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:hoes/jungle_netherite_hoe_smithing"
+      "vsas:hoes/jungle_netherite_hoe_smithing"
     ]
   },
   "sends_telemetry_event": false

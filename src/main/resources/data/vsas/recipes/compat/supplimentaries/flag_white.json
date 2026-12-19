@@ -1,10 +1,12 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "supplementaries"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "supplementaries"
+    },
+    {
+      "type": "supplementaries:flag",
+      "flag": "flag"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -19,17 +21,11 @@
       "item": "minecraft:white_wool"
     },
     "2": {
-      "tag": "c:wood_sticks"
+      "tag": "forge:rods/wooden"
     }
   },
   "result": {
     "item": "supplementaries:flag_white",
     "count": 1
-  },
-  "conditions": [
-    {
-      "type": "supplementaries:flag",
-      "flag": "flag"
-    }
-  ]
+  }
 }

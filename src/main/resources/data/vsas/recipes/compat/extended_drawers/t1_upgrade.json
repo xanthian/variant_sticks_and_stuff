@@ -1,10 +1,8 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "extended_drawers"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "extended_drawers"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -14,10 +12,10 @@
       "item": "extended_drawers:upgrade_frame"
     },
     "M": {
-      "tag": "c:wooden_barrels"
+      "tag": "forge:barrels/wooden"
     },
     "S": {
-      "tag": "c:wood_sticks"
+      "tag": "forge:rods/wooden"
     }
   },
   "pattern": [

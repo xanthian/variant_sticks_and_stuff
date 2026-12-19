@@ -1,37 +1,31 @@
 package net.xanthian.vsas.util;
 
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableSet;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.world.poi.PointOfInterestType;
-import net.minecraft.world.poi.PointOfInterestTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.GameData;
 import net.xanthian.vsas.blocks.Grindstones;
-import net.xanthian.vsas.mixin.PointOfInterestTypesAccessor;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 public class ModPOITypes {
+
     public static void init() {
+        PoiType weaponsmith = ForgeRegistries.POI_TYPES.getValue(PoiTypes.WEAPONSMITH.location());
+        Map<BlockState, PoiType> poiStatesToType = GameData.getBlockStatePointOfInterestTypeMap();
 
-        Map<BlockState, RegistryEntry<PointOfInterestType>> poiStatesToType = PointOfInterestTypesAccessor
-                .getPointOfInterestStatesToType();
-
-        RegistryEntry<PointOfInterestType> weaponsmithEntry = Registries.POINT_OF_INTEREST_TYPE
-                .getEntry(PointOfInterestTypes.WEAPONSMITH).get();
-        PointOfInterestType weaponsmithPoiType = Registries.POINT_OF_INTEREST_TYPE.get(PointOfInterestTypes.WEAPONSMITH);
-        List<BlockState> weaponsmithBlockStates = new ArrayList<BlockState>(weaponsmithPoiType.blockStates);
         for (Block block : Grindstones.MOD_GRINDSTONES.values()) {
-            ImmutableList<BlockState> blockStates = block.getStateManager().getStates();
-            for (BlockState blockState : blockStates) {
-                poiStatesToType.putIfAbsent(blockState, weaponsmithEntry);
+            for (BlockState blockState : block.getStateDefinition().getPossibleStates()) {
+                poiStatesToType.putIfAbsent(blockState, weaponsmith);
             }
-            weaponsmithBlockStates.addAll(blockStates);
         }
-        weaponsmithPoiType.blockStates = ImmutableSet.copyOf(weaponsmithBlockStates);
+    }
+
+    // Forge rebuilds the map when it restores registry snapshots between worlds, which drops our states.
+    public static void onServerAboutToStart(ServerAboutToStartEvent event) {
+        init();
     }
 }

@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="vsas_client_smoke"
+version="1.0.0"
+displayName="Variant Sticks and Stuff client check"
+[[dependencies.vsas_client_smoke]]
+modId="vsas"
+mandatory=true
+versionRange="[4,)"
+ordering="AFTER"
+side="BOTH"

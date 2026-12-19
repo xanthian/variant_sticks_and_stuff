@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:pickaxes/mangrove_netherite_pickaxe_smithing"
+        "recipe": "vsas:pickaxes/mangrove_netherite_pickaxe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:pickaxes/mangrove_netherite_pickaxe_smithing"
+      "vsas:pickaxes/mangrove_netherite_pickaxe_smithing"
     ]
   },
   "sends_telemetry_event": false

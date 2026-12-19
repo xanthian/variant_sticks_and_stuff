@@ -1,18 +1,17 @@
 package net.xanthian.vsas.items.itemtypes;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.passive.PigEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.OnAStickItem;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.item.FoodOnAStickItem;
+import net.minecraft.world.item.Item;
 
-public class VariantCarrotOnAStickItem extends OnAStickItem<PigEntity> {
-    public static TagKey<Item> PIG_FEEDER_INGREDIENT_TAG = TagKey.of(Registries.ITEM.getKey(), new Identifier("vsas", "carrotonastick"));
+public class VariantCarrotOnAStickItem extends FoodOnAStickItem<Pig> {
+    public static TagKey<Item> PIG_FEEDER_INGREDIENT_TAG = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("vsas", "carrotonastick"));
 
     public VariantCarrotOnAStickItem() {
-        super(new FabricItemSettings().maxDamage(25), EntityType.PIG, 7);
+        super(new Item.Properties().durability(25), EntityType.PIG, 7);
     }
 }

@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="vsas_test"
+version="1.0.0"
+displayName="Variant Sticks and Stuff tests"
+[[dependencies.vsas_test]]
+modId="vsas"
+mandatory=true
+versionRange="[4,)"
+ordering="AFTER"
+side="BOTH"

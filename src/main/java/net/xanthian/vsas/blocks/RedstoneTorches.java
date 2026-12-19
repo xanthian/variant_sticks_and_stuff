@@ -1,14 +1,13 @@
 package net.xanthian.vsas.blocks;
 
 import com.google.common.collect.Maps;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.block.Block;
-import net.minecraft.item.VerticallyAttachableBlockItem;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Direction;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.level.block.Block;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.blocks.blocktypes.VariantRedstoneTorchBlock;
 import net.xanthian.vsas.blocks.blocktypes.VariantWallRedstoneTorchBlock;
 
@@ -36,8 +35,8 @@ public class RedstoneTorches {
     public static final Block WALL_SPRUCE_REDSTONE_TORCH = new VariantWallRedstoneTorchBlock();
     public static final Block WARPED_REDSTONE_TORCH = new VariantRedstoneTorchBlock();
     public static final Block WALL_WARPED_REDSTONE_TORCH = new VariantWallRedstoneTorchBlock();
-    public static Map<Identifier, Block> MOD_REDSTONE_TORCHES = Maps.newHashMap();
-    public static Map<Identifier, Block> MOD_REDSTONE_WALL_TORCHES = Maps.newHashMap();
+    public static Map<ResourceLocation, Block> MOD_REDSTONE_TORCHES = Maps.newHashMap();
+    public static Map<ResourceLocation, Block> MOD_REDSTONE_WALL_TORCHES = Maps.newHashMap();
 
     public static void registerRedstoneTorchBlocks() {
         initTorchBlock("torches/acacia_redstone_torch", ACACIA_REDSTONE_TORCH, "torches/wall_acacia_redstone_torch", WALL_ACACIA_REDSTONE_TORCH);
@@ -53,12 +52,12 @@ public class RedstoneTorches {
     }
 
     private static void initTorchBlock(String torchName, Block torch, String wallTorchName, Block wallTorch) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, torchName);
-        Identifier identifier2 = new Identifier(Initialise.MOD_ID, wallTorchName);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, torchName);
+        ResourceLocation identifier2 = new ResourceLocation(Initialise.MOD_ID, wallTorchName);
         MOD_REDSTONE_TORCHES.put(identifier, torch);
         MOD_REDSTONE_WALL_TORCHES.put(identifier2, wallTorch);
-        Registry.register(Registries.BLOCK, new Identifier(Initialise.MOD_ID, torchName), torch);
-        Registry.register(Registries.BLOCK, new Identifier(Initialise.MOD_ID, wallTorchName), wallTorch);
-        Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, torchName), new VerticallyAttachableBlockItem(torch, wallTorch, new FabricItemSettings(), Direction.DOWN));
+        Registration.block(new ResourceLocation(Initialise.MOD_ID, torchName), torch);
+        Registration.block(new ResourceLocation(Initialise.MOD_ID, wallTorchName), wallTorch);
+        Registration.blockItem(new ResourceLocation(Initialise.MOD_ID, torchName), () -> new StandingAndWallBlockItem(torch, wallTorch, new Item.Properties(), Direction.DOWN));
     }
 }

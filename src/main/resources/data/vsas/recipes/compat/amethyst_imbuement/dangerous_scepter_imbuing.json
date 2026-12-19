@@ -1,10 +1,8 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "amethyst_imbuement"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "amethyst_imbuement"
     }
   ],
   "type": "amethyst_imbuement:imbuing",

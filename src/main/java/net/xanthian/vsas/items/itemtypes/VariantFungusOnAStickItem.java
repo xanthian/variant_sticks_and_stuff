@@ -1,18 +1,17 @@
 package net.xanthian.vsas.items.itemtypes;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.passive.StriderEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.OnAStickItem;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Strider;
+import net.minecraft.world.item.FoodOnAStickItem;
+import net.minecraft.world.item.Item;
 
-public class VariantFungusOnAStickItem extends OnAStickItem<StriderEntity> {
-    public static TagKey<Item> STRIDER_FEEDER_INGREDIENT_TAG = TagKey.of(Registries.ITEM.getKey(), new Identifier("vsas", "fungusonastick"));
+public class VariantFungusOnAStickItem extends FoodOnAStickItem<Strider> {
+    public static TagKey<Item> STRIDER_FEEDER_INGREDIENT_TAG = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("vsas", "fungusonastick"));
 
     public VariantFungusOnAStickItem() {
-        super(new FabricItemSettings().maxDamage(100), EntityType.STRIDER, 1);
+        super(new Item.Properties().durability(100), EntityType.STRIDER, 1);
     }
 }

@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:swords/warped_netherite_sword_smithing"
+        "recipe": "vsas:swords/warped_netherite_sword_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:swords/warped_netherite_sword_smithing"
+      "vsas:swords/warped_netherite_sword_smithing"
     ]
   },
   "sends_telemetry_event": false

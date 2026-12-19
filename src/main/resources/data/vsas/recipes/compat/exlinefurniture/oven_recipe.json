@@ -1,10 +1,8 @@
 {
-    "fabric:load_conditions": [
+    "conditions": [
         {
-            "condition": "fabric:all_mods_loaded",
-            "values": [
-                "exlinefurniture"
-            ]
+            "type": "forge:mod_loaded",
+            "modid": "exlinefurniture"
         }
     ],
     "type": "minecraft:crafting_shaped",

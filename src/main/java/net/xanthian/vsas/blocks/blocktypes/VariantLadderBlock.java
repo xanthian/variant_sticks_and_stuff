@@ -1,12 +1,12 @@
 package net.xanthian.vsas.blocks.blocktypes;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.LadderBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LadderBlock;
 
 public class VariantLadderBlock extends LadderBlock {
     public VariantLadderBlock() {
-        super(FabricBlockSettings.copy(Blocks.LADDER).nonOpaque());
+        super(BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion());
 
     }
 

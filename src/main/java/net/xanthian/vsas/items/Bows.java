@@ -1,18 +1,17 @@
 package net.xanthian.vsas.items;
 
 import com.google.common.collect.Maps;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.itemtypes.VariantBowItem;
 
 import java.util.Map;
 
 public class Bows {
 
-    public static Map<Identifier, Item> MOD_BOWS = Maps.newHashMap();
+    public static Map<ResourceLocation, Item> MOD_BOWS = Maps.newHashMap();
 
     public static final Item ACACIA_BOW = registerItem("bows/acacia_bow", new VariantBowItem());
     public static final Item BAMBOO_BOW = registerItem("bows/bamboo_bow", new VariantBowItem());
@@ -27,9 +26,9 @@ public class Bows {
     public static final Item WARPED_BOW = registerItem("bows/warped_bow", new VariantBowItem());
 
     private static Item registerItem(String name, Item item) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
         MOD_BOWS.put(identifier, item);
-        return Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
     }
 
     public static void registerBowItems() {

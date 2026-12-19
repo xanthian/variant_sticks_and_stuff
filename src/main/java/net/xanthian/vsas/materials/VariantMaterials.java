@@ -1,25 +1,24 @@
 package net.xanthian.vsas.materials;
 
-import net.minecraft.item.Items;
-import net.minecraft.item.ToolMaterial;
-import net.minecraft.recipe.Ingredient;
-
 import java.util.function.Supplier;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.crafting.Ingredient;
 
-public enum VariantMaterials implements ToolMaterial {
+public enum VariantMaterials implements Tier {
 
     // Wood
-    ACACIA_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.ACACIA_PLANKS)),
-    BAMBOO_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.BAMBOO_PLANKS)),
-    BIRCH_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.BIRCH_PLANKS)),
-    CHERRY_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.CHERRY_PLANKS)),
-    CRIMSON_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.CRIMSON_PLANKS)),
-    DARK_OAK_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.DARK_OAK_PLANKS)),
-    JUNGLE_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.JUNGLE_PLANKS)),
-    OAK_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.OAK_PLANKS)),
-    MANGROVE_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.MANGROVE_PLANKS)),
-    SPRUCE_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.SPRUCE_PLANKS)),
-    WARPED_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.ofItems(Items.WARPED_PLANKS));
+    ACACIA_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.ACACIA_PLANKS)),
+    BAMBOO_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.BAMBOO_PLANKS)),
+    BIRCH_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.BIRCH_PLANKS)),
+    CHERRY_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.CHERRY_PLANKS)),
+    CRIMSON_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.CRIMSON_PLANKS)),
+    DARK_OAK_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.DARK_OAK_PLANKS)),
+    JUNGLE_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.JUNGLE_PLANKS)),
+    OAK_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.OAK_PLANKS)),
+    MANGROVE_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.MANGROVE_PLANKS)),
+    SPRUCE_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.SPRUCE_PLANKS)),
+    WARPED_PLANK(0, 59, 2.0F, 0.0F, 15, () -> Ingredient.of(Items.WARPED_PLANKS));
 
     private final int miningLevel;
     private final int itemDurability;
@@ -38,23 +37,23 @@ public enum VariantMaterials implements ToolMaterial {
         this.repairIngredient = repairIngredient;
     }
 
-    public int getDurability() {
+    public int getUses() {
         return this.itemDurability;
     }
 
-    public float getMiningSpeedMultiplier() {
+    public float getSpeed() {
         return this.miningSpeed;
     }
 
-    public float getAttackDamage() {
+    public float getAttackDamageBonus() {
         return this.attackDamage;
     }
 
-    public int getMiningLevel() {
+    public int getLevel() {
         return this.miningLevel;
     }
 
-    public int getEnchantability() {
+    public int getEnchantmentValue() {
         return this.enchantability;
     }
 

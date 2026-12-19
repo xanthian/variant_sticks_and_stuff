@@ -1,10 +1,8 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "betternether"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "betternether"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -15,7 +13,7 @@
       "item": "betternether:nether_sakura_planks"
     },
     "I": {
-      "tag": "c:wood_sticks"
+      "tag": "forge:rods/wooden"
     }
   },
   "pattern": [

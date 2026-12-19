@@ -1,18 +1,17 @@
 package net.xanthian.vsas.items;
 
 import com.google.common.collect.Maps;
-import net.minecraft.item.ArrowItem;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ArrowItem;
+import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.arrows.*;
 
 import java.util.Map;
 
 public class Arrows {
-    public static Map<Identifier, Item> MOD_ARROWS = Maps.newHashMap();
+    public static Map<ResourceLocation, Item> MOD_ARROWS = Maps.newHashMap();
 
     public static final ArrowItem ACACIA_ARROW_ITEM = registerItem("arrows/acacia_arrow", new AcaciaArrowItem());
     public static final ArrowItem BAMBOO_ARROW_ITEM = registerItem("arrows/bamboo_arrow", new BambooArrowItem());
@@ -27,9 +26,9 @@ public class Arrows {
     public static final ArrowItem WARPED_ARROW_ITEM = registerItem("arrows/warped_arrow", new WarpedArrowItem());
 
     private static ArrowItem registerItem(String name, ArrowItem item) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
         MOD_ARROWS.put(identifier, item);
-        return Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
     }
 
     public static void registerArrowItems() {

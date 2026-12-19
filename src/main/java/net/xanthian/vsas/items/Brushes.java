@@ -1,18 +1,17 @@
 package net.xanthian.vsas.items;
 
 import com.google.common.collect.Maps;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.itemtypes.VariantBrushItem;
 
 import java.util.Map;
 
 public class Brushes {
 
-    public static Map<Identifier, Item> MOD_BRUSHES = Maps.newHashMap();
+    public static Map<ResourceLocation, Item> MOD_BRUSHES = Maps.newHashMap();
 
     public static final Item ACACIA_BRUSH = registerItem("brushes/acacia_brush", new VariantBrushItem());
     public static final Item BAMBOO_BRUSH = registerItem("brushes/bamboo_brush", new VariantBrushItem());
@@ -27,9 +26,9 @@ public class Brushes {
     public static final Item WARPED_BRUSH = registerItem("brushes/warped_brush", new VariantBrushItem());
 
     private static Item registerItem(String name, Item item) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
         MOD_BRUSHES.put(identifier, item);
-        return Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
     }
 
     public static void registerBrushItems() {

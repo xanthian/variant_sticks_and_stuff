@@ -1,18 +1,16 @@
 package net.xanthian.vsas.items;
 
 import com.google.common.collect.Maps;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 
 import java.util.Map;
 
 public class Sticks extends Item {
 
-    public static Map<Identifier, Item> MOD_STICKS = Maps.newHashMap();
+    public static Map<ResourceLocation, Item> MOD_STICKS = Maps.newHashMap();
     public static final Item ACACIA_STICK = registerItem("sticks/acacia_stick", new Sticks());
     public static final Item BAMBOO_STICK = registerItem("sticks/bamboo_stick", new Sticks());
     public static final Item BIRCH_STICK = registerItem("sticks/birch_stick", new Sticks());
@@ -24,13 +22,13 @@ public class Sticks extends Item {
     public static final Item SPRUCE_STICK = registerItem("sticks/spruce_stick", new Sticks());
     public static final Item WARPED_STICK = registerItem("sticks/warped_stick", new Sticks());
     public Sticks() {
-        super(new FabricItemSettings());
+        super(new Item.Properties());
     }
 
     private static Item registerItem(String name, Item item) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
         MOD_STICKS.put(identifier, item);
-        return Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
     }
 
     public static void registerStickItems() {

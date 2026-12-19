@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "#": {
-      "tag": "c:wood_sticks"
+      "tag": "forge:rods/wooden"
     },
     "X": {
       "item": "vsas:sticks/mangrove_stick"

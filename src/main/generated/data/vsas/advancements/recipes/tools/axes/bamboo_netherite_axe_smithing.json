@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:axes/bamboo_netherite_axe_smithing"
+        "recipe": "vsas:axes/bamboo_netherite_axe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:axes/bamboo_netherite_axe_smithing"
+      "vsas:axes/bamboo_netherite_axe_smithing"
     ]
   },
   "sends_telemetry_event": false

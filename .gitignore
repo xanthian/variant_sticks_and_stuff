@@ -28,6 +28,8 @@ bin/
 
 *.DS_Store
 
-# fabric
+# minecraft
 
 run/
+runs/
+src/main/generated/.cache/

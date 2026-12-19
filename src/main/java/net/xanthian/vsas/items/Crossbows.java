@@ -1,19 +1,18 @@
 package net.xanthian.vsas.items;
 
 import com.google.common.collect.Maps;
-import net.minecraft.item.CrossbowItem;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.itemtypes.VariantCrossbowItem;
 
 import java.util.Map;
 
 public class Crossbows {
 
-    public static Map<Identifier, Item> MOD_CROSSBOWS = Maps.newHashMap();
+    public static Map<ResourceLocation, Item> MOD_CROSSBOWS = Maps.newHashMap();
 
     public static final CrossbowItem ACACIA_CROSSBOW = registerItem("crossbows/acacia_crossbow", new VariantCrossbowItem());
     public static final CrossbowItem BAMBOO_CROSSBOW = registerItem("crossbows/bamboo_crossbow", new VariantCrossbowItem());
@@ -28,9 +27,9 @@ public class Crossbows {
     public static final CrossbowItem WARPED_CROSSBOW = registerItem("crossbows/warped_crossbow", new VariantCrossbowItem());
 
     private static CrossbowItem registerItem(String name, CrossbowItem item) {
-        Identifier identifier = new Identifier(Initialise.MOD_ID, name);
+        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
         MOD_CROSSBOWS.put(identifier, item);
-        return Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
     }
 
     public static void registerCrossBowItems() {

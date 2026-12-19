@@ -1,22 +1,19 @@
 package net.xanthian.vsas.renderer.arrows;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.ProjectileEntityRenderer;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.BambooArrowEntity;
 
-@Environment(EnvType.CLIENT)
-public class BambooArrowRender extends ProjectileEntityRenderer<BambooArrowEntity> {
-    public static final Identifier TEXTURE = new Identifier("vsas:textures/entity/arrows/bamboo_arrow.png");
+public class BambooArrowRender extends ArrowRenderer<BambooArrowEntity> {
+    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/bamboo_arrow.png");
 
-    public BambooArrowRender(EntityRendererFactory.Context context) {
+    public BambooArrowRender(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public Identifier getTexture(BambooArrowEntity entity) {
+    public ResourceLocation getTextureLocation(BambooArrowEntity entity) {
         return TEXTURE;
     }
 }

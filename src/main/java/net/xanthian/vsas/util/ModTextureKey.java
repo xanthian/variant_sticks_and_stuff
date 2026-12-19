@@ -1,24 +1,24 @@
 package net.xanthian.vsas.util;
 
-import net.minecraft.data.client.TextureKey;
+import net.minecraft.data.models.model.TextureSlot;
 
 public class ModTextureKey {
 
-    public static final TextureKey SIDES;
-    public static final TextureKey BASE;
-    public static final TextureKey PIVOT;
-    public static final TextureKey ROUND;
-    public static final TextureKey LEG;
-    public static final TextureKey LEVER;
-    public static final TextureKey LOG;
+    public static final TextureSlot SIDES;
+    public static final TextureSlot BASE;
+    public static final TextureSlot PIVOT;
+    public static final TextureSlot ROUND;
+    public static final TextureSlot LEG;
+    public static final TextureSlot LEVER;
+    public static final TextureSlot LOG;
 
     static {
-        SIDES = TextureKey.of("sides");
-        BASE = TextureKey.of("base");
-        PIVOT = TextureKey.of("pivot");
-        ROUND = TextureKey.of("round");
-        LEG = TextureKey.of("leg");
-        LEVER = TextureKey.of("lever");
-        LOG = TextureKey.of("log");
+        SIDES = TextureSlot.create("sides");
+        BASE = TextureSlot.create("base");
+        PIVOT = TextureSlot.create("pivot");
+        ROUND = TextureSlot.create("round");
+        LEG = TextureSlot.create("leg");
+        LEVER = TextureSlot.create("lever");
+        LOG = TextureSlot.create("log");
     }
 }

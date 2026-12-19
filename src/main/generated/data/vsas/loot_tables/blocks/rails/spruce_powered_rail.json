@@ -16,5 +16,6 @@
       ],
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "vsas:blocks/rails/spruce_powered_rail"
 }

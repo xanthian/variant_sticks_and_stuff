@@ -1,10 +1,12 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "supplementaries"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "supplementaries"
+    },
+    {
+      "type": "supplementaries:flag",
+      "flag": "slingshot"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -15,7 +17,7 @@
   ],
   "key": {
     "1": {
-      "tag": "c:wood_sticks"
+      "tag": "forge:rods/wooden"
     },
     "2": {
       "item": "minecraft:rabbit_hide"
@@ -30,11 +32,5 @@
   "result": {
     "item": "supplementaries:slingshot",
     "count": 1
-  },
-  "conditions": [
-    {
-      "type": "supplementaries:flag",
-      "flag": "slingshot"
-    }
-  ]
+  }
 }

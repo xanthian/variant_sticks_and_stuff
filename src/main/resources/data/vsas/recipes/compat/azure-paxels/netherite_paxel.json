@@ -1,10 +1,8 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "azure-paxels"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "azure-paxels"
     }
   ],
   "result": {
@@ -18,7 +16,7 @@
   ],
   "key": {
     "I": {
-      "tag": "c:wood_sticks"
+      "tag": "forge:rods/wooden"
     },
     "$": {
       "tag": "vsas:netherite_axes"

@@ -1,12 +1,12 @@
 package net.xanthian.vsas.blocks.blocktypes;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.RedstoneTorchBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RedstoneTorchBlock;
 
 public class VariantRedstoneTorchBlock extends RedstoneTorchBlock {
 
     public VariantRedstoneTorchBlock() {
-        super(FabricBlockSettings.copy(Blocks.REDSTONE_TORCH).nonOpaque().noCollision());
+        super(BlockBehaviour.Properties.copy(Blocks.REDSTONE_TORCH).noOcclusion().noCollission());
     }
 }

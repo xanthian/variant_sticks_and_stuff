@@ -1,13 +1,9 @@
 {
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "supplementaries"
-      ]
-    }
-  ],
   "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "supplementaries"
+    },
     {
       "flag": "faucet",
       "type": "supplementaries:flag"
@@ -21,7 +17,7 @@
   ],
   "key": {
     "1": {
-      "tag": "c:wood_sticks"
+      "tag": "forge:rods/wooden"
     },
     "2": {
       "item": "minecraft:iron_ingot"

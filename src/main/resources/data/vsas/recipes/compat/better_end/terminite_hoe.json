@@ -1,15 +1,13 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "betterend"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "betterend"
     }
   ],
   "type": "minecraft:smithing_transform",
   "addition": {
-    "tag": "c:wood_sticks"
+    "tag": "forge:rods/wooden"
   },
   "base": {
     "item": "betterend:terminite_hoe_head"

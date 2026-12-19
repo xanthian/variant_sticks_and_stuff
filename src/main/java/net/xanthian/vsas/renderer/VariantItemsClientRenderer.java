@@ -1,69 +1,66 @@
 package net.xanthian.vsas.renderer;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.item.ModelPredicateProviderRegistry;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.CrossbowItem;
-import net.minecraft.item.FishingRodItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
-@Environment(EnvType.CLIENT)
 public class VariantItemsClientRenderer {
 
     // Bows
     public static void registerBowPredicates(Item bowItem) {
-        ModelPredicateProviderRegistry.register(bowItem, new Identifier("pull"), (itemStack, world, livingEntity, i) -> {
+        ItemProperties.register(bowItem, new ResourceLocation("pull"), (itemStack, world, livingEntity, i) -> {
             if (livingEntity == null) {
                 return 0.0F;
             } else {
-                return livingEntity.getActiveItem() != itemStack ? 0.0F : (float) (itemStack.getMaxUseTime() - livingEntity.getItemUseTimeLeft()) / 20.0F;
+                return livingEntity.getUseItem() != itemStack ? 0.0F : (float) (itemStack.getUseDuration() - livingEntity.getUseItemRemainingTicks()) / 20.0F;
             }
         });
-        ModelPredicateProviderRegistry.register(bowItem, new Identifier("pulling"),
-                (itemStack, clientWorld, livingEntity, i) -> livingEntity != null && livingEntity.isUsingItem() && livingEntity.getActiveItem() == itemStack ? 1.0F : 0.0F);
+        ItemProperties.register(bowItem, new ResourceLocation("pulling"),
+                (itemStack, clientWorld, livingEntity, i) -> livingEntity != null && livingEntity.isUsingItem() && livingEntity.getUseItem() == itemStack ? 1.0F : 0.0F);
     }
 
     public static void registerBrushPredicates(Item brushItem) {
-        ModelPredicateProviderRegistry.register(brushItem, new Identifier("brushing"), (stack, world, entity, seed) -> {
-            if (entity == null || entity.getActiveItem() != stack) {
+        ItemProperties.register(brushItem, new ResourceLocation("brushing"), (stack, world, entity, seed) -> {
+            if (entity == null || entity.getUseItem() != stack) {
                 return 0.0f;
             }
-            return (float) (entity.getItemUseTimeLeft() % 10) / 10.0f;
+            return (float) (entity.getUseItemRemainingTicks() % 10) / 10.0f;
         });
     }
 
     // Crossbow
     public static void registerCrossbowPredicates(Item crossbowItem) {
-        ModelPredicateProviderRegistry.register(crossbowItem, new Identifier("pull"), (itemStack, clientWorld, livingEntity, seed) -> {
+        ItemProperties.register(crossbowItem, new ResourceLocation("pull"), (itemStack, clientWorld, livingEntity, seed) -> {
             if (livingEntity == null) {
                 return 0;
             } else
-                return CrossbowItem.isCharged(itemStack) ? 0.0F : (float) (itemStack.getMaxUseTime() - livingEntity.getItemUseTimeLeft()) /
-                        (float) CrossbowItem.getPullTime(itemStack);
+                return CrossbowItem.isCharged(itemStack) ? 0.0F : (float) (itemStack.getUseDuration() - livingEntity.getUseItemRemainingTicks()) /
+                        (float) CrossbowItem.getChargeDuration(itemStack);
         });
-        ModelPredicateProviderRegistry.register(crossbowItem, new Identifier("pulling"), (itemStack, clientWorld1, livingEntity, seed)
-                -> livingEntity != null && livingEntity.isUsingItem() && livingEntity.getActiveItem() == itemStack && !CrossbowItem.isCharged(itemStack) ? 1.0F : 0.0F);
-        ModelPredicateProviderRegistry.register(crossbowItem, new Identifier("charged"), (itemStack, clientWorld, livingEntity, seed)
+        ItemProperties.register(crossbowItem, new ResourceLocation("pulling"), (itemStack, clientWorld1, livingEntity, seed)
+                -> livingEntity != null && livingEntity.isUsingItem() && livingEntity.getUseItem() == itemStack && !CrossbowItem.isCharged(itemStack) ? 1.0F : 0.0F);
+        ItemProperties.register(crossbowItem, new ResourceLocation("charged"), (itemStack, clientWorld, livingEntity, seed)
                 -> livingEntity != null && CrossbowItem.isCharged(itemStack) ? 1.0F : 0.0F);
-        ModelPredicateProviderRegistry.register(crossbowItem, new Identifier("firework"), (itemStack, clientWorld, livingEntity, seed)
-                -> livingEntity != null && CrossbowItem.isCharged(itemStack) && CrossbowItem.hasProjectile(itemStack, Items.FIREWORK_ROCKET) ? 1.0F : 0.0F);
+        ItemProperties.register(crossbowItem, new ResourceLocation("firework"), (itemStack, clientWorld, livingEntity, seed)
+                -> livingEntity != null && CrossbowItem.isCharged(itemStack) && CrossbowItem.containsChargedProjectile(itemStack, Items.FIREWORK_ROCKET) ? 1.0F : 0.0F);
     }
 
     // Fishing Rod
     public static void registerRodPredicates(Item fishingRodItem) {
-        ModelPredicateProviderRegistry.register(fishingRodItem, new Identifier("cast"), (itemStack, clientWorld, livingEntity, i) -> {
+        ItemProperties.register(fishingRodItem, new ResourceLocation("cast"), (itemStack, clientWorld, livingEntity, i) -> {
             if (livingEntity == null) {
                 return 0.0F;
             } else {
-                boolean bl = livingEntity.getMainHandStack() == itemStack;
-                boolean bl2 = livingEntity.getOffHandStack() == itemStack;
-                if (livingEntity.getMainHandStack().getItem() instanceof FishingRodItem) {
+                boolean bl = livingEntity.getMainHandItem() == itemStack;
+                boolean bl2 = livingEntity.getOffhandItem() == itemStack;
+                if (livingEntity.getMainHandItem().getItem() instanceof FishingRodItem) {
                     bl2 = false;
                 }
-                return (bl || bl2) && livingEntity instanceof PlayerEntity && ((PlayerEntity) livingEntity).fishHook != null ? 1.0F : 0.0F;
+                return (bl || bl2) && livingEntity instanceof Player && ((Player) livingEntity).fishing != null ? 1.0F : 0.0F;
             }
         });
     }

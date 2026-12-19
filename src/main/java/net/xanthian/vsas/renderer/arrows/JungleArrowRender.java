@@ -1,22 +1,19 @@
 package net.xanthian.vsas.renderer.arrows;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.ProjectileEntityRenderer;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.JungleArrowEntity;
 
-@Environment(EnvType.CLIENT)
-public class JungleArrowRender extends ProjectileEntityRenderer<JungleArrowEntity> {
-    public static final Identifier TEXTURE = new Identifier("vsas:textures/entity/arrows/jungle_arrow.png");
+public class JungleArrowRender extends ArrowRenderer<JungleArrowEntity> {
+    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/jungle_arrow.png");
 
-    public JungleArrowRender(EntityRendererFactory.Context context) {
+    public JungleArrowRender(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public Identifier getTexture(JungleArrowEntity entity) {
+    public ResourceLocation getTextureLocation(JungleArrowEntity entity) {
         return TEXTURE;
     }
 }

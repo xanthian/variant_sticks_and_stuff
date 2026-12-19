@@ -1,61 +1,84 @@
 package net.xanthian.vsas;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.RegisterEvent;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.entity.EntityInit;
 import net.xanthian.vsas.items.*;
 import net.xanthian.vsas.util.*;
 
-public class Initialise implements ModInitializer {
+@Mod(Initialise.MOD_ID)
+public class Initialise {
 
     public static final String MOD_ID = "vsas";
 
-    @Override
-    public void onInitialize() {
+    // The static context accessor also exists on NeoForge 1.20.1.
+    @SuppressWarnings("removal")
+    public Initialise() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        modBus.addListener(this::register);
+        modBus.addListener(this::commonSetup);
 
-        ModItemGroup.registerGroup();
+        MinecraftForge.EVENT_BUS.addListener(LootTableModifiers::modifyLootTables);
+        MinecraftForge.EVENT_BUS.addListener(ModPOITypes::onServerAboutToStart);
+        MinecraftForge.EVENT_BUS.addListener(ModRegistries::onFurnaceFuelBurnTime);
+        MinecraftForge.EVENT_BUS.addListener(VillagerTrades::registerTrades);
+    }
 
+    private void register(RegisterEvent event) {
+        if (event.getRegistryKey().equals(Registries.BLOCK)) {
+            registerBlocks();
+        } else if (event.getRegistryKey().equals(Registries.ITEM)) {
+            registerItems();
+        } else if (event.getRegistryKey().equals(Registries.ENTITY_TYPE)) {
+            EntityInit.init();
+        } else if (event.getRegistryKey().equals(Registries.CREATIVE_MODE_TAB)) {
+            event.register(Registries.CREATIVE_MODE_TAB, new ResourceLocation(MOD_ID, "variant_sticks_and_stuff"), () -> ModItemGroup.ITEM_GROUP);
+        }
+    }
+
+    private void registerBlocks() {
         ActivatorRails.registerActivatorRails();
+        Campfires.registerCampfires();
+        DetectorRails.registerDetectorRails();
+        Grindstones.registerGrindstones();
+        Ladders.registerLadders();
+        Levers.registerLevers();
+        PoweredRails.registerPoweredRails();
+        Rails.registerRails();
+        RedstoneTorches.registerRedstoneTorchBlocks();
+        SoulCampfires.registerSoulCampfires();
+        SoulTorches.registerSoulTorchBlocks();
+        Torches.registerTorchBlocks();
+    }
+
+    private void registerItems() {
+        Registration.registerBlockItems();
+
         Arrows.registerArrowItems();
         Axes.registerAxeItems();
         Bows.registerBowItems();
         Brushes.registerBrushItems();
-        Campfires.registerCampfires();
         Crossbows.registerCrossBowItems();
-        DetectorRails.registerDetectorRails();
         FishingRods.registerFishingRodItems();
-        Grindstones.registerGrindstones();
         Hoes.registerHoeItems();
-        Ladders.registerLadders();
-        Levers.registerLevers();
         OnAStick.registerOnAStickItems();
         Pickaxes.registerPickaxeItems();
-        PoweredRails.registerPoweredRails();
-        Rails.registerRails();
-        RedstoneTorches.registerRedstoneTorchBlocks();
         Shovels.registerShovelItems();
-        SoulCampfires.registerSoulCampfires();
-        SoulTorches.registerSoulTorchBlocks();
         Sticks.registerStickItems();
         Swords.registerSwordItems();
-        Torches.registerTorchBlocks();
+    }
 
-        EntityInit.init();
-
-        LootTableModifiers.modifyLootTables();
-        ModPOITypes.init();
-        ModRegistries.registerFuels();
-        VillagerTrades.registerTrades();
-
-        ResourceManagerHelper.registerBuiltinResourcePack(
-                new Identifier(MOD_ID, "minecraft"),
-                FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow(),
-                Text.translatable("vsas.resourcepacks.minecraft"),
-                ResourcePackActivationType.ALWAYS_ENABLED);
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            ModPOITypes.init();
+            ModRegistries.registerFuels();
+        });
     }
 }

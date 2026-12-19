@@ -1,13 +1,13 @@
 package net.xanthian.vsas.blocks.blocktypes;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.TorchBlock;
-import net.minecraft.particle.ParticleTypes;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TorchBlock;
 
 public class VariantTorchBlock extends TorchBlock {
 
     public VariantTorchBlock() {
-        super(FabricBlockSettings.copy(Blocks.TORCH).nonOpaque().noCollision(), ParticleTypes.FLAME);
+        super(BlockBehaviour.Properties.copy(Blocks.TORCH).noOcclusion().noCollission(), ParticleTypes.FLAME);
     }
 }

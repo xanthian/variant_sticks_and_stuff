@@ -1,22 +1,19 @@
 package net.xanthian.vsas.renderer.arrows;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.ProjectileEntityRenderer;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.OakArrowEntity;
 
-@Environment(EnvType.CLIENT)
-public class OakArrowRender extends ProjectileEntityRenderer<OakArrowEntity> {
-    public static final Identifier TEXTURE = new Identifier("vsas:textures/entity/arrows/oak_arrow.png");
+public class OakArrowRender extends ArrowRenderer<OakArrowEntity> {
+    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/oak_arrow.png");
 
-    public OakArrowRender(EntityRendererFactory.Context context) {
+    public OakArrowRender(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public Identifier getTexture(OakArrowEntity entity) {
+    public ResourceLocation getTextureLocation(OakArrowEntity entity) {
         return TEXTURE;
     }
 }

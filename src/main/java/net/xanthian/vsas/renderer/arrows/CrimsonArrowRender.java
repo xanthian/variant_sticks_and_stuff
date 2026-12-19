@@ -1,22 +1,19 @@
 package net.xanthian.vsas.renderer.arrows;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.ProjectileEntityRenderer;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.CrimsonArrowEntity;
 
-@Environment(EnvType.CLIENT)
-public class CrimsonArrowRender extends ProjectileEntityRenderer<CrimsonArrowEntity> {
-    public static final Identifier TEXTURE = new Identifier("vsas:textures/entity/arrows/crimson_arrow.png");
+public class CrimsonArrowRender extends ArrowRenderer<CrimsonArrowEntity> {
+    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/crimson_arrow.png");
 
-    public CrimsonArrowRender(EntityRendererFactory.Context context) {
+    public CrimsonArrowRender(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public Identifier getTexture(CrimsonArrowEntity entity) {
+    public ResourceLocation getTextureLocation(CrimsonArrowEntity entity) {
         return TEXTURE;
     }
 }
