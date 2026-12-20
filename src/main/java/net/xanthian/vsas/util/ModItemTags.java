@@ -12,6 +12,6 @@ public class ModItemTags {
     public static final TagKey<Item> STICKS = register("sticks");
 
     private static TagKey<Item> register(String name) {
-        return TagKey.create(Registries.ITEM, new ResourceLocation(Initialise.MOD_ID, name));
+        return TagKey.create(Registries.ITEM, ResourceLocation.tryBuild(Initialise.MOD_ID, name));
     }
 }

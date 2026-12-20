@@ -39,7 +39,7 @@ public class Initialise {
         } else if (event.getRegistryKey().equals(Registries.ENTITY_TYPE)) {
             EntityInit.init();
         } else if (event.getRegistryKey().equals(Registries.CREATIVE_MODE_TAB)) {
-            event.register(Registries.CREATIVE_MODE_TAB, new ResourceLocation(MOD_ID, "variant_sticks_and_stuff"), () -> ModItemGroup.ITEM_GROUP);
+            event.register(Registries.CREATIVE_MODE_TAB, ResourceLocation.tryBuild(MOD_ID, "variant_sticks_and_stuff"), () -> ModItemGroup.ITEM_GROUP);
         }
     }
 
@@ -79,6 +79,7 @@ public class Initialise {
         event.enqueueWork(() -> {
             ModPOITypes.init();
             ModRegistries.registerFuels();
+            DispenserBehaviours.registerDispenserBehaviours();
         });
     }
 }

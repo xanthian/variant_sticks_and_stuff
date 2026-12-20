@@ -52,12 +52,12 @@ public class SoulTorches {
     }
 
     private static void initTorchBlock(String torchName, Block torch, String wallTorchName, Block wallTorch) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, torchName);
-        ResourceLocation identifier2 = new ResourceLocation(Initialise.MOD_ID, wallTorchName);
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, torchName);
+        ResourceLocation identifier2 = ResourceLocation.tryBuild(Initialise.MOD_ID, wallTorchName);
         MOD_SOUL_TORCHES.put(identifier, torch);
         MOD_SOUL_WALL_TORCHES.put(identifier2, wallTorch);
-        Registration.block(new ResourceLocation(Initialise.MOD_ID, torchName), torch);
-        Registration.block(new ResourceLocation(Initialise.MOD_ID, wallTorchName), wallTorch);
-        Registration.blockItem(new ResourceLocation(Initialise.MOD_ID, torchName), () -> new StandingAndWallBlockItem(torch, wallTorch, new Item.Properties(), Direction.DOWN));
+        Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, torchName), torch);
+        Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, wallTorchName), wallTorch);
+        Registration.blockItem(ResourceLocation.tryBuild(Initialise.MOD_ID, torchName), () -> new StandingAndWallBlockItem(torch, wallTorch, new Item.Properties(), Direction.DOWN));
     }
 }

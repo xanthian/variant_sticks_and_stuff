@@ -14,35 +14,35 @@ public class LootTableModifiers {
 
     // Leaves
     private static final ResourceLocation ACACIA_LEAVES_ID
-            = new ResourceLocation("minecraft", "blocks/acacia_leaves");
+            = ResourceLocation.tryBuild("minecraft", "blocks/acacia_leaves");
     private static final ResourceLocation BIRCH_LEAVES_ID
-            = new ResourceLocation("minecraft", "blocks/birch_leaves");
+            = ResourceLocation.tryBuild("minecraft", "blocks/birch_leaves");
     private static final ResourceLocation CHERRY_LEAVES_ID
-            = new ResourceLocation("minecraft", "blocks/cherry_leaves");
+            = ResourceLocation.tryBuild("minecraft", "blocks/cherry_leaves");
     private static final ResourceLocation DARK_OAK_LEAVES_ID
-            = new ResourceLocation("minecraft", "blocks/dark_oak_leaves");
+            = ResourceLocation.tryBuild("minecraft", "blocks/dark_oak_leaves");
     private static final ResourceLocation JUNGLE_LEAVES_ID
-            = new ResourceLocation("minecraft", "blocks/jungle_leaves");
+            = ResourceLocation.tryBuild("minecraft", "blocks/jungle_leaves");
     private static final ResourceLocation MANGROVE_LEAVES_ID
-            = new ResourceLocation("minecraft", "blocks/mangrove_leaves");
+            = ResourceLocation.tryBuild("minecraft", "blocks/mangrove_leaves");
     private static final ResourceLocation SPRUCE_LEAVES_ID
-            = new ResourceLocation("minecraft", "blocks/spruce_leaves");
+            = ResourceLocation.tryBuild("minecraft", "blocks/spruce_leaves");
 
     // Chests
     private static final ResourceLocation VILLAGE_CARTOGRAPHER_CHEST
-            = new ResourceLocation("minecraft", "chests/village/village_cartographer");
+            = ResourceLocation.tryBuild("minecraft", "chests/village/village_cartographer");
     private static final ResourceLocation VILLAGE_FLETCHER_CHEST
-            = new ResourceLocation("minecraft", "chests/village/village_fletcher");
+            = ResourceLocation.tryBuild("minecraft", "chests/village/village_fletcher");
     private static final ResourceLocation VILLAGE_TOOLSMITH_CHEST
-            = new ResourceLocation("minecraft", "chests/village/village_toolsmith");
+            = ResourceLocation.tryBuild("minecraft", "chests/village/village_toolsmith");
 
     // Witch
     private static final ResourceLocation WITCH_STICKS
-            = new ResourceLocation("minecraft", "entities/witch");
+            = ResourceLocation.tryBuild("minecraft", "entities/witch");
 
     // Fishing
     private static final ResourceLocation FISH_STICKS
-            = new ResourceLocation("minecraft", "gameplay/fishing/junk");
+            = ResourceLocation.tryBuild("minecraft", "gameplay/fishing/junk");
 
     public static void modifyLootTables(LootTableLoadEvent event) {
         ResourceLocation id = event.getName();

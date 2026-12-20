@@ -23,7 +23,7 @@ public class EntityInit {
     public static EntityType<WarpedArrowEntity> WARPED_ARROW;
 
     private static <T extends Entity> EntityType<T> register(String item, EntityType<T> entityType) {
-        ForgeRegistries.ENTITY_TYPES.register(new ResourceLocation(Initialise.MOD_ID, item), entityType);
+        ForgeRegistries.ENTITY_TYPES.register(ResourceLocation.tryBuild(Initialise.MOD_ID, item), entityType);
         return entityType;
     }
 

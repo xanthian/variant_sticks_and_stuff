@@ -29,10 +29,10 @@ public class Campfires {
     public static final Block WARPED_CAMPFIRE = registerCampfireBlock("campfires/warped_campfire", new VariantCampfireBlock(1, BlockBehaviour.Properties.copy(Blocks.CAMPFIRE)));
 
     private static Block registerCampfireBlock(String name, Block block) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
-        Registration.blockItem(new ResourceLocation(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        Registration.blockItem(ResourceLocation.tryBuild(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
         MOD_CAMPFIRES.put(identifier, block);
-        return Registration.block(new ResourceLocation(Initialise.MOD_ID, name), block);
+        return Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, name), block);
     }
 
     public static void registerCampfires() {

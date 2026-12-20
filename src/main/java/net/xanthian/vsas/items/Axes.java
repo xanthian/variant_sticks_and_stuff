@@ -91,9 +91,9 @@ public class Axes {
     public static final Item WARPED_NETHERITE_AXE = registerItem("axes/warped_netherite_axe", new VariantAxeItem(Tiers.NETHERITE, 5F, -3F));
 
     private static Item registerItem(String name, Item item) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
         MOD_AXES.put(identifier, item);
-        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
+        return Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name), item);
 
     }
 

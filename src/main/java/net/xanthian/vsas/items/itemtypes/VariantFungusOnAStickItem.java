@@ -9,7 +9,7 @@ import net.minecraft.world.item.FoodOnAStickItem;
 import net.minecraft.world.item.Item;
 
 public class VariantFungusOnAStickItem extends FoodOnAStickItem<Strider> {
-    public static TagKey<Item> STRIDER_FEEDER_INGREDIENT_TAG = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("vsas", "fungusonastick"));
+    public static TagKey<Item> STRIDER_FEEDER_INGREDIENT_TAG = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("vsas", "fungusonastick"));
 
     public VariantFungusOnAStickItem() {
         super(new Item.Properties().durability(100), EntityType.STRIDER, 1);

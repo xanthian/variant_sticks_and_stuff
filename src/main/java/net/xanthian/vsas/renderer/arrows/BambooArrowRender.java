@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.BambooArrowEntity;
 
 public class BambooArrowRender extends ArrowRenderer<BambooArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/bamboo_arrow.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.tryParse("vsas:textures/entity/arrows/bamboo_arrow.png");
 
     public BambooArrowRender(EntityRendererProvider.Context context) {
         super(context);

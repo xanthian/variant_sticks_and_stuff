@@ -89,9 +89,9 @@ public class Shovels {
     public static final Item WARPED_NETHERITE_SHOVEL = registerItem("shovels/warped_netherite_shovel", new VariantShovelItem(Tiers.NETHERITE));
 
     private static Item registerItem(String name, Item item) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
         MOD_SHOVELS.put(identifier, item);
-        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
+        return Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name), item);
     }
 
     public static void registerShovelItems() {

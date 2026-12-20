@@ -18,7 +18,7 @@ public class SoulCampfires {
     public static Map<ResourceLocation, Block> MOD_SOUL_CAMPFIRES = Maps.newHashMap();
 
     public static final Block ACACIA_SOUL_CAMPFIRE = registerSoulCampfireBlock("campfires/acacia_soul_campfire", new VariantCampfireBlock(2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE)));
-    public static final Block BAMBOO_SOUL_CAMPFIRE = registerSoulCampfireBlock("campfires/bamboo_soul_campfire", new VariantCampfireBlock(1, BlockBehaviour.Properties.copy(Blocks.CAMPFIRE)));
+    public static final Block BAMBOO_SOUL_CAMPFIRE = registerSoulCampfireBlock("campfires/bamboo_soul_campfire", new VariantCampfireBlock(2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE)));
     public static final Block BIRCH_SOUL_CAMPFIRE = registerSoulCampfireBlock("campfires/birch_soul_campfire", new VariantCampfireBlock(2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE)));
     public static final Block CHERRY_SOUL_CAMPFIRE = registerSoulCampfireBlock("campfires/cherry_soul_campfire", new VariantCampfireBlock(2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE)));
     public static final Block CRIMSON_SOUL_CAMPFIRE = registerSoulCampfireBlock("campfires/crimson_soul_campfire", new VariantCampfireBlock(2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE)));
@@ -29,10 +29,10 @@ public class SoulCampfires {
     public static final Block WARPED_SOUL_CAMPFIRE = registerSoulCampfireBlock("campfires/warped_soul_campfire", new VariantCampfireBlock(2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE)));
 
     private static Block registerSoulCampfireBlock(String name, Block block) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
-        Registration.blockItem(new ResourceLocation(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        Registration.blockItem(ResourceLocation.tryBuild(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
         MOD_SOUL_CAMPFIRES.put(identifier, block);
-        return Registration.block(new ResourceLocation(Initialise.MOD_ID, name), block);
+        return Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, name), block);
     }
 
     public static void registerSoulCampfires() {

@@ -113,6 +113,12 @@ public class LangFileGenerator extends LanguageProvider {
             add(item, generateItemDisplayName("arrows/", item));
         }
 
+        for (Item item : Arrows.MOD_TIPPED_ARROWS.values()) {
+            String name = generateItemDisplayName("arrows/", item);
+            add(item, name);
+            add(item.getDescriptionId() + ".effect", name.replace("Tipped Arrow", "%s"));
+        }
+
         for (Item item : Axes.MOD_AXES.values()) {
             add(item, generateItemDisplayName("axes/", item));
         }

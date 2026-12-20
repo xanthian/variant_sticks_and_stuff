@@ -9,7 +9,7 @@ import net.minecraft.world.item.FoodOnAStickItem;
 import net.minecraft.world.item.Item;
 
 public class VariantCarrotOnAStickItem extends FoodOnAStickItem<Pig> {
-    public static TagKey<Item> PIG_FEEDER_INGREDIENT_TAG = TagKey.create(BuiltInRegistries.ITEM.key(), new ResourceLocation("vsas", "carrotonastick"));
+    public static TagKey<Item> PIG_FEEDER_INGREDIENT_TAG = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("vsas", "carrotonastick"));
 
     public VariantCarrotOnAStickItem() {
         super(new Item.Properties().durability(25), EntityType.PIG, 7);

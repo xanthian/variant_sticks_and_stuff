@@ -28,7 +28,7 @@ public class RecipeGenerator extends RecipeProvider {
 
     // Recipe names given as plain strings would otherwise end up in the minecraft namespace.
     private static ResourceLocation modId(String name) {
-        return new ResourceLocation(Initialise.MOD_ID, name);
+        return ResourceLocation.tryBuild(Initialise.MOD_ID, name);
     }
 
     protected static void netheriteSmithing(Consumer<FinishedRecipe> exporter, Item input, RecipeCategory category, Item result) {

@@ -1,9 +1,13 @@
 package net.xanthian.vsas.util;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.Blocks;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
@@ -574,6 +578,11 @@ public class ModItemGroup {
                         entries.accept(Swords.WARPED_DIAMOND_SWORD);
                         entries.accept(Swords.WARPED_NETHERITE_SWORD);
                         entries.accept(Torches.WARPED_TORCH);
+                        // One per wood and potion is too many for the tab, so these are only in the search.
+                        for (Item tipped : Arrows.MOD_TIPPED_ARROWS.values()) {
+                            context.holders().lookupOrThrow(Registries.POTION).listElements().filter(potion -> !potion.is(Potions.EMPTY_ID)).forEach(potion ->
+                                    entries.accept(PotionUtils.setPotion(new ItemStack(tipped), potion.value()), CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY));
+                        }
                     })
                     .backgroundSuffix("vsas.png").hideTitle().build();
 

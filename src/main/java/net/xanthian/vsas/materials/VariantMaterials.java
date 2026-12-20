@@ -1,8 +1,10 @@
 package net.xanthian.vsas.materials;
 
 import java.util.function.Supplier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public enum VariantMaterials implements Tier {
@@ -35,6 +37,12 @@ public enum VariantMaterials implements Tier {
         this.attackDamage = attackDamage;
         this.enchantability = enchantability;
         this.repairIngredient = repairIngredient;
+    }
+
+    /** Netherite tools must survive fire and lava, as the vanilla ones do. */
+    public static Item.Properties toolProperties(Tier tier) {
+        Item.Properties properties = new Item.Properties();
+        return tier == Tiers.NETHERITE ? properties.fireResistant() : properties;
     }
 
     public int getUses() {

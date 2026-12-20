@@ -27,23 +27,23 @@ public class ModModel extends ModelTemplates {
     }
 
     public static ResourceLocation getBowItem(String id) {
-        return new ResourceLocation("vsas", "item/bows/" + id);
+        return ResourceLocation.tryBuild("vsas", "item/bows/" + id);
     }
 
     public static ResourceLocation getCampfireBlock(String id) {
-        return new ResourceLocation("vsas", "block/campfires/" + id);
+        return ResourceLocation.tryBuild("vsas", "block/campfires/" + id);
     }
 
     public static ResourceLocation getGrindstoneBlockId(String id) {
-        return new ResourceLocation("vsas", "block/grindstones/" + id);
+        return ResourceLocation.tryBuild("vsas", "block/grindstones/" + id);
     }
 
     public static ResourceLocation getLadderBlockId(String id) {
-        return new ResourceLocation("vsas", "block/ladders/" + id);
+        return ResourceLocation.tryBuild("vsas", "block/ladders/" + id);
     }
 
     public static ResourceLocation getLeverBlockId(String id) {
-        return new ResourceLocation("vsas", "block/levers/" + id);
+        return ResourceLocation.tryBuild("vsas", "block/levers/" + id);
     }
 
     private static ModelTemplate createBowModel(String parent, TextureSlot... requiredTextures) {

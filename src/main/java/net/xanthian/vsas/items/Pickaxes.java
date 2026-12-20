@@ -90,9 +90,9 @@ public class Pickaxes {
     public static final Item WARPED_NETHERITE_PICKAXE = registerItem("pickaxes/warped_netherite_pickaxe", new VariantPickaxeItem(Tiers.NETHERITE));
 
     private static Item registerItem(String name, Item item) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
         MOD_PICKAXES.put(identifier, item);
-        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
+        return Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name), item);
     }
 
     public static void registerPickaxeItems() {

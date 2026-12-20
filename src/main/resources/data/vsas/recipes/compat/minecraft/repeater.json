@@ -5,9 +5,7 @@
     "III"
   ],
   "key": {
-    "#": {
-      "tag": "vsas:redstone_torches"
-    },
+    "#": [{"tag": "vsas:redstone_torches"}, {"item": "minecraft:redstone_torch"}],
     "X": {
       "item": "minecraft:redstone"
     },

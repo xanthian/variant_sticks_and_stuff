@@ -8,7 +8,8 @@
     "BlockEntityTypeMixin",
     "GrindstoneScreenHandlerMixin",
     "PigEntityMixin",
-    "StriderEntityMixin"
+    "StriderEntityMixin",
+    "TippedArrowRecipeMixin"
   ],
   "client": [
     "AbstractClientPlayerEntityMixin"

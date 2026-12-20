@@ -39,9 +39,9 @@ public class OnAStick {
     public static final Item WARPED_WARPED_FUNGUS_ON_A_STICK = registerItem("onastick/warped_warped_fungus_on_a_stick", new VariantFungusOnAStickItem());
 
     private static Item registerItem(String name, Item item) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
         ONASTICK.put(identifier, item);
-        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
+        return Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name), item);
     }
 
     public static void registerOnAStickItems() {

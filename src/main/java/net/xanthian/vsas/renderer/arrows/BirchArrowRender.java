@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.BirchArrowEntity;
 
 public class BirchArrowRender extends ArrowRenderer<BirchArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/birch_arrow.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.tryParse("vsas:textures/entity/arrows/birch_arrow.png");
 
     public BirchArrowRender(EntityRendererProvider.Context context) {
         super(context);

@@ -27,10 +27,10 @@ public class Grindstones {
     public static final Block WARPED_GRINDSTONE = registerGrindstoneBlock("grindstones/warped_grindstone", new VariantGrindstoneBlock());
 
     private static Block registerGrindstoneBlock(String name, Block block) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
-        Registration.blockItem(new ResourceLocation(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        Registration.blockItem(ResourceLocation.tryBuild(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
         MOD_GRINDSTONES.put(identifier, block);
-        return Registration.block(new ResourceLocation(Initialise.MOD_ID, name), block);
+        return Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, name), block);
     }
 
     public static void registerGrindstones() {

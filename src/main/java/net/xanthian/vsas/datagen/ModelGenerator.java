@@ -35,7 +35,7 @@ public class ModelGenerator extends ModModelProvider {
     }
 
     public static ResourceLocation getMCBlockId(String id) {
-        return new ResourceLocation(id);
+        return ResourceLocation.tryParse(id);
     }
 
     @Override
@@ -137,6 +137,11 @@ public class ModelGenerator extends ModModelProvider {
 
         for (Item arrows : Arrows.MOD_ARROWS.values()) {
             itemModelGenerator.generateFlatItem(arrows, ModelTemplates.FLAT_ITEM);
+        }
+
+        for (Item arrows : Arrows.MOD_TIPPED_ARROWS.values()) {
+            ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(arrows),
+                    TextureMapping.layered(TextureMapping.getItemTexture(Items.TIPPED_ARROW, "_head"), TextureMapping.getItemTexture(arrows, "_base")), itemModelGenerator.output);
         }
 
         for (Item axes : Axes.MOD_AXES.values()) {

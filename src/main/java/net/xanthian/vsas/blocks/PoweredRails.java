@@ -27,10 +27,10 @@ public class PoweredRails {
     public static final Block WARPED_POWERED_RAIL = registerRailBlock("rails/warped_powered_rail", new VariantPoweredRailBlock());
 
     private static Block registerRailBlock(String name, Block block) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
-        Registration.blockItem(new ResourceLocation(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        Registration.blockItem(ResourceLocation.tryBuild(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
         MOD_POWERED_RAILS.put(identifier, block);
-        return Registration.block(new ResourceLocation(Initialise.MOD_ID, name), block);
+        return Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, name), block);
     }
 
     public static void registerPoweredRails() {

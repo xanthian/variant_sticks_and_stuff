@@ -7,11 +7,14 @@ import net.minecraft.world.item.Item;
 import net.xanthian.vsas.Initialise;
 import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.arrows.*;
+import net.xanthian.vsas.items.itemtypes.VariantTippedArrowItem;
 
 import java.util.Map;
 
 public class Arrows {
     public static Map<ResourceLocation, Item> MOD_ARROWS = Maps.newHashMap();
+    /** Each plain arrow with the tipped arrow of the same wood. */
+    public static Map<Item, Item> MOD_TIPPED_ARROWS = Maps.newLinkedHashMap();
 
     public static final ArrowItem ACACIA_ARROW_ITEM = registerItem("arrows/acacia_arrow", new AcaciaArrowItem());
     public static final ArrowItem BAMBOO_ARROW_ITEM = registerItem("arrows/bamboo_arrow", new BambooArrowItem());
@@ -26,9 +29,11 @@ public class Arrows {
     public static final ArrowItem WARPED_ARROW_ITEM = registerItem("arrows/warped_arrow", new WarpedArrowItem());
 
     private static ArrowItem registerItem(String name, ArrowItem item) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
         MOD_ARROWS.put(identifier, item);
-        return Registration.item(new ResourceLocation(Initialise.MOD_ID, name), item);
+        Registration.item(identifier, item);
+        MOD_TIPPED_ARROWS.put(item, Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name.replace("_arrow", "_tipped_arrow")), new VariantTippedArrowItem(item)));
+        return item;
     }
 
     public static void registerArrowItems() {

@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.CrimsonArrowEntity;
 
 public class CrimsonArrowRender extends ArrowRenderer<CrimsonArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/crimson_arrow.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.tryParse("vsas:textures/entity/arrows/crimson_arrow.png");
 
     public CrimsonArrowRender(EntityRendererProvider.Context context) {
         super(context);

@@ -3,14 +3,17 @@ package net.xanthian.vsas;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.entity.EntityInit;
+import net.xanthian.vsas.items.Arrows;
 import net.xanthian.vsas.items.Bows;
 import net.xanthian.vsas.items.Brushes;
 import net.xanthian.vsas.items.Crossbows;
@@ -34,6 +37,11 @@ public class ClientInitialise {
         event.registerEntityRenderer(EntityInit.OAK_ARROW, OakArrowRender::new);
         event.registerEntityRenderer(EntityInit.MANGROVE_ARROW, MangroveArrowRender::new);
         event.registerEntityRenderer(EntityInit.WARPED_ARROW, WarpedArrowRender::new);
+    }
+
+    @SubscribeEvent
+    public static void registerItemColours(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, layer) -> layer == 0 ? PotionUtils.getColor(stack) : -1, Arrows.MOD_TIPPED_ARROWS.values().toArray(Item[]::new));
     }
 
     @SubscribeEvent

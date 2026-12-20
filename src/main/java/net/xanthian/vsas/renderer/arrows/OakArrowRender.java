@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.OakArrowEntity;
 
 public class OakArrowRender extends ArrowRenderer<OakArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/oak_arrow.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.tryParse("vsas:textures/entity/arrows/oak_arrow.png");
 
     public OakArrowRender(EntityRendererProvider.Context context) {
         super(context);

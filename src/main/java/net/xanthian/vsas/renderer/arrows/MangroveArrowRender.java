@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.MangroveArrowEntity;
 
 public class MangroveArrowRender extends ArrowRenderer<MangroveArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/mangrove_arrow.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.tryParse("vsas:textures/entity/arrows/mangrove_arrow.png");
 
     public MangroveArrowRender(EntityRendererProvider.Context context) {
         super(context);

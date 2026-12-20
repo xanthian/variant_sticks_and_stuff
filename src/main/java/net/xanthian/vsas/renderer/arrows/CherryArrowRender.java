@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.CherryArrowEntity;
 
 public class CherryArrowRender extends ArrowRenderer<CherryArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/cherry_arrow.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.tryParse("vsas:textures/entity/arrows/cherry_arrow.png");
 
     public CherryArrowRender(EntityRendererProvider.Context context) {
         super(context);

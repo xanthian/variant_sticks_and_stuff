@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.xanthian.vsas.entity.arrows.WarpedArrowEntity;
 
 public class WarpedArrowRender extends ArrowRenderer<WarpedArrowEntity> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation("vsas:textures/entity/arrows/warped_arrow.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.tryParse("vsas:textures/entity/arrows/warped_arrow.png");
 
     public WarpedArrowRender(EntityRendererProvider.Context context) {
         super(context);

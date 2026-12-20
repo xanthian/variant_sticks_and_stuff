@@ -27,7 +27,7 @@ public class ActivatorRails {
     public static final Block WARPED_ACTIVATOR_RAIL = registerRailBlock("rails/warped_activator_rail", new VariantActivatorRailBlock());
 
     private static Block registerRailBlock(String name, Block block) {
-        ResourceLocation identifier = new ResourceLocation(Initialise.MOD_ID, name);
+        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
         Registration.blockItem(identifier, () -> new BlockItem(block, new Item.Properties()));
         MOD_ACTIVATOR_RAILS.put(identifier, block);
         return Registration.block(identifier, block);
