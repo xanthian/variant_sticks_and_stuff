@@ -4,7 +4,7 @@ import com.google.common.collect.Maps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
-import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.itemtypes.VariantPickaxeItem;
 import net.xanthian.vsas.materials.VariantMaterials;
@@ -90,9 +90,9 @@ public class Pickaxes {
     public static final Item WARPED_NETHERITE_PICKAXE = registerItem("pickaxes/warped_netherite_pickaxe", new VariantPickaxeItem(Tiers.NETHERITE));
 
     private static Item registerItem(String name, Item item) {
-        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        ResourceLocation identifier = Ids.mod(name);
         MOD_PICKAXES.put(identifier, item);
-        return Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name), item);
+        return Registration.item(Ids.mod(name), item);
     }
 
     public static void registerPickaxeItems() {

@@ -14,6 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Ids;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -64,7 +65,7 @@ public abstract class ModModelProvider implements DataProvider {
         });
 
         List<CompletableFuture<?>> saves = new ArrayList<>();
-        states.forEach((block, state) -> saves.add(DataProvider.saveStable(cache, state.get(), blockStates.json(ForgeRegistries.BLOCKS.getKey(block)))));
+        states.forEach((block, state) -> saves.add(DataProvider.saveStable(cache, state.get(), blockStates.json(Ids.of(block)))));
         modelJson.forEach((id, json) -> saves.add(DataProvider.saveStable(cache, json.get(), models.json(id))));
         return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
     }

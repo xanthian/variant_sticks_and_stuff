@@ -1,0 +1,14 @@
+{
+  "values": [
+    "vsas:itemframes/spruce_item_frame",
+    "vsas:itemframes/warped_item_frame",
+    "vsas:itemframes/dark_oak_item_frame",
+    "vsas:itemframes/oak_item_frame",
+    "vsas:itemframes/jungle_item_frame",
+    "vsas:itemframes/bamboo_item_frame",
+    "vsas:itemframes/cherry_item_frame",
+    "vsas:itemframes/mangrove_item_frame",
+    "vsas:itemframes/acacia_item_frame",
+    "vsas:itemframes/crimson_item_frame"
+  ]
+}

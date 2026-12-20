@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.blocks.blocktypes.VariantCampfireBlock;
 
@@ -29,10 +29,10 @@ public class Campfires {
     public static final Block WARPED_CAMPFIRE = registerCampfireBlock("campfires/warped_campfire", new VariantCampfireBlock(1, BlockBehaviour.Properties.copy(Blocks.CAMPFIRE)));
 
     private static Block registerCampfireBlock(String name, Block block) {
-        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
-        Registration.blockItem(ResourceLocation.tryBuild(Initialise.MOD_ID, name), () -> new BlockItem(block, new Item.Properties()));
+        ResourceLocation identifier = Ids.mod(name);
+        Registration.blockItem(Ids.mod(name), () -> new BlockItem(block, new Item.Properties()));
         MOD_CAMPFIRES.put(identifier, block);
-        return Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, name), block);
+        return Registration.block(Ids.mod(name), block);
     }
 
     public static void registerCampfires() {

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/glow_item_frame_map",
+  "textures": {
+    "particle": "minecraft:block/warped_planks",
+    "wood": "minecraft:block/warped_planks"
+  }
+}

@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 import net.xanthian.vsas.items.Arrows;
 import net.xanthian.vsas.items.itemtypes.VariantTippedArrowItem;
 
+import java.util.Objects;
+
 /** Extends the vanilla arrow for its potion effects, colour and particles. */
 public abstract class VariantArrowEntity extends Arrow {
 
@@ -49,7 +51,7 @@ public abstract class VariantArrowEntity extends Arrow {
     protected ItemStack getPickupItem() {
         ItemStack vanilla = super.getPickupItem();
         if (!vanilla.is(Items.TIPPED_ARROW)) return new ItemStack(this.getArrowItem());
-        ItemStack tipped = new ItemStack(Arrows.MOD_TIPPED_ARROWS.get(this.getArrowItem()));
+        ItemStack tipped = new ItemStack(Objects.requireNonNull(Arrows.MOD_TIPPED_ARROWS.get(this.getArrowItem())));
         tipped.setTag(vanilla.getTag());
         return tipped;
     }

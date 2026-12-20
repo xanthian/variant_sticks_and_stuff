@@ -1,10 +1,9 @@
 package net.xanthian.vsas.datagen;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -16,6 +15,7 @@ import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
 import net.xanthian.vsas.items.itemtypes.VariantCarrotOnAStickItem;
 import net.xanthian.vsas.items.itemtypes.VariantFungusOnAStickItem;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.ModItemTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -24,56 +24,57 @@ import static net.xanthian.vsas.Initialise.MOD_ID;
 
 public class ItemTagGenerator extends ItemTagsProvider {
 
-    private static final TagKey<Item> ARROWS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "arrows"));
-    private static final TagKey<Item> BOWS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "bows"));
-    private static final TagKey<Item> WOODEN_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "wooden_axes"));
-    private static final TagKey<Item> STONE_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "stone_axes"));
-    private static final TagKey<Item> IRON_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "iron_axes"));
-    private static final TagKey<Item> GOLDEN_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "golden_axes"));
-    private static final TagKey<Item> DIAMOND_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "diamond_axes"));
-    private static final TagKey<Item> NETHERITE_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "netherite_axes"));
-    private static final TagKey<Item> BRUSHES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "brushes"));
-    private static final TagKey<Item> CAMPFIRES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "campfires"));
-    private static final TagKey<Item> GRINDSTONES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "grindstones"));
-    private static final TagKey<Item> NETHERITE_HOES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "netherite_hoes"));
-    private static final TagKey<Item> LADDERS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "ladders"));
-    private static final TagKey<Item> LEVERS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "levers"));
-    private static final TagKey<Item> WOODEN_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "wooden_pickaxes"));
-    private static final TagKey<Item> STONE_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "stone_pickaxes"));
-    private static final TagKey<Item> IRON_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "iron_pickaxes"));
-    private static final TagKey<Item> GOLDEN_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "golden_pickaxes"));
-    private static final TagKey<Item> DIAMOND_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "diamond_pickaxes"));
-    private static final TagKey<Item> NETHERITE_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "netherite_pickaxes"));
-    private static final TagKey<Item> REDSTONE_TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "redstone_torches"));
-    private static final TagKey<Item> WOODEN_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "wooden_shovels"));
-    private static final TagKey<Item> STONE_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "stone_shovels"));
-    private static final TagKey<Item> IRON_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "iron_shovels"));
-    private static final TagKey<Item> GOLDEN_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "golden_shovels"));
-    private static final TagKey<Item> DIAMOND_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "diamond_shovels"));
-    private static final TagKey<Item> NETHERITE_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "netherite_shovels"));
-    private static final TagKey<Item> SOUL_CAMPFIRES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "soul_campfires"));
-    private static final TagKey<Item> SOUL_TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "soul_torches"));
-    private static final TagKey<Item> WALL_SOUL_TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "wall_soul_torches"));
-    private static final TagKey<Item> STONE_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "stone_swords"));
-    private static final TagKey<Item> NETHERITE_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "netherite_swords"));
-    private static final TagKey<Item> TORCHES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild(MOD_ID, "torches"));
+    private static final TagKey<Item> ITEM_FRAMES = TagKey.create(Registries.ITEM, Ids.mod("item_frames"));
+    private static final TagKey<Item> ARROWS = TagKey.create(Registries.ITEM, Ids.mod("arrows"));
+    private static final TagKey<Item> BOWS = TagKey.create(Registries.ITEM, Ids.mod("bows"));
+    private static final TagKey<Item> WOODEN_AXES = TagKey.create(Registries.ITEM, Ids.mod("wooden_axes"));
+    private static final TagKey<Item> STONE_AXES = TagKey.create(Registries.ITEM, Ids.mod("stone_axes"));
+    private static final TagKey<Item> IRON_AXES = TagKey.create(Registries.ITEM, Ids.mod("iron_axes"));
+    private static final TagKey<Item> GOLDEN_AXES = TagKey.create(Registries.ITEM, Ids.mod("golden_axes"));
+    private static final TagKey<Item> DIAMOND_AXES = TagKey.create(Registries.ITEM, Ids.mod("diamond_axes"));
+    private static final TagKey<Item> NETHERITE_AXES = TagKey.create(Registries.ITEM, Ids.mod("netherite_axes"));
+    private static final TagKey<Item> BRUSHES = TagKey.create(Registries.ITEM, Ids.mod("brushes"));
+    private static final TagKey<Item> CAMPFIRES = TagKey.create(Registries.ITEM, Ids.mod("campfires"));
+    private static final TagKey<Item> GRINDSTONES = TagKey.create(Registries.ITEM, Ids.mod("grindstones"));
+    private static final TagKey<Item> NETHERITE_HOES = TagKey.create(Registries.ITEM, Ids.mod("netherite_hoes"));
+    private static final TagKey<Item> LADDERS = TagKey.create(Registries.ITEM, Ids.mod("ladders"));
+    private static final TagKey<Item> LEVERS = TagKey.create(Registries.ITEM, Ids.mod("levers"));
+    private static final TagKey<Item> WOODEN_PICKAXES = TagKey.create(Registries.ITEM, Ids.mod("wooden_pickaxes"));
+    private static final TagKey<Item> STONE_PICKAXES = TagKey.create(Registries.ITEM, Ids.mod("stone_pickaxes"));
+    private static final TagKey<Item> IRON_PICKAXES = TagKey.create(Registries.ITEM, Ids.mod("iron_pickaxes"));
+    private static final TagKey<Item> GOLDEN_PICKAXES = TagKey.create(Registries.ITEM, Ids.mod("golden_pickaxes"));
+    private static final TagKey<Item> DIAMOND_PICKAXES = TagKey.create(Registries.ITEM, Ids.mod("diamond_pickaxes"));
+    private static final TagKey<Item> NETHERITE_PICKAXES = TagKey.create(Registries.ITEM, Ids.mod("netherite_pickaxes"));
+    private static final TagKey<Item> REDSTONE_TORCHES = TagKey.create(Registries.ITEM, Ids.mod("redstone_torches"));
+    private static final TagKey<Item> WOODEN_SHOVELS = TagKey.create(Registries.ITEM, Ids.mod("wooden_shovels"));
+    private static final TagKey<Item> STONE_SHOVELS = TagKey.create(Registries.ITEM, Ids.mod("stone_shovels"));
+    private static final TagKey<Item> IRON_SHOVELS = TagKey.create(Registries.ITEM, Ids.mod("iron_shovels"));
+    private static final TagKey<Item> GOLDEN_SHOVELS = TagKey.create(Registries.ITEM, Ids.mod("golden_shovels"));
+    private static final TagKey<Item> DIAMOND_SHOVELS = TagKey.create(Registries.ITEM, Ids.mod("diamond_shovels"));
+    private static final TagKey<Item> NETHERITE_SHOVELS = TagKey.create(Registries.ITEM, Ids.mod("netherite_shovels"));
+    private static final TagKey<Item> SOUL_CAMPFIRES = TagKey.create(Registries.ITEM, Ids.mod("soul_campfires"));
+    private static final TagKey<Item> SOUL_TORCHES = TagKey.create(Registries.ITEM, Ids.mod("soul_torches"));
+    private static final TagKey<Item> WALL_SOUL_TORCHES = TagKey.create(Registries.ITEM, Ids.mod("wall_soul_torches"));
+    private static final TagKey<Item> STONE_SWORDS = TagKey.create(Registries.ITEM, Ids.mod("stone_swords"));
+    private static final TagKey<Item> NETHERITE_SWORDS = TagKey.create(Registries.ITEM, Ids.mod("netherite_swords"));
+    private static final TagKey<Item> TORCHES = TagKey.create(Registries.ITEM, Ids.mod("torches"));
 
-    private static final TagKey<Item> ARCHER_AFHA = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("archers", "auto_fire_hook_attachables"));
-    private static final TagKey<Item> DNDO_ELF_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("digs_dnd_origins", "elf_melee_weapons"));
-    private static final TagKey<Item> DNDO_DROW_SWORDS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("digs_dnd_origins", "drow_melee_weapons"));
-    private static final TagKey<Item> DNDO_ELF_RANGED = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("digs_dnd_origins", "elf_ranged_weapons"));
-    private static final TagKey<Item> DNDO_DROW_RANGED = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("digs_dnd_origins", "drow_ranged_weapons"));
-    private static final TagKey<Item> DNDO_DWARF_COMBAT = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("digs_dnd_origins", "dwarven_combat_training_weapons"));
-    private static final TagKey<Item> EXO_GOLDEN_TOOLS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("extraorigins", "golden_tools"));
-    private static final TagKey<Item> EXO_NETHERITE_TOOLS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryBuild("extraorigins", "netherite_tools"));
-    private static final TagKey<Item> ORIGINS_RANGED = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryParse("origins:ranged_weapons"));
-    private static final TagKey<Item> RCH_MID = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryParse("rightclickharvest:mid_tier_hoes"));
+    private static final TagKey<Item> ARCHER_AFHA = TagKey.create(Registries.ITEM, Ids.of("archers", "auto_fire_hook_attachables"));
+    private static final TagKey<Item> DNDO_ELF_SWORDS = TagKey.create(Registries.ITEM, Ids.of("digs_dnd_origins", "elf_melee_weapons"));
+    private static final TagKey<Item> DNDO_DROW_SWORDS = TagKey.create(Registries.ITEM, Ids.of("digs_dnd_origins", "drow_melee_weapons"));
+    private static final TagKey<Item> DNDO_ELF_RANGED = TagKey.create(Registries.ITEM, Ids.of("digs_dnd_origins", "elf_ranged_weapons"));
+    private static final TagKey<Item> DNDO_DROW_RANGED = TagKey.create(Registries.ITEM, Ids.of("digs_dnd_origins", "drow_ranged_weapons"));
+    private static final TagKey<Item> DNDO_DWARF_COMBAT = TagKey.create(Registries.ITEM, Ids.of("digs_dnd_origins", "dwarven_combat_training_weapons"));
+    private static final TagKey<Item> EXO_GOLDEN_TOOLS = TagKey.create(Registries.ITEM, Ids.of("extraorigins", "golden_tools"));
+    private static final TagKey<Item> EXO_NETHERITE_TOOLS = TagKey.create(Registries.ITEM, Ids.of("extraorigins", "netherite_tools"));
+    private static final TagKey<Item> ORIGINS_RANGED = TagKey.create(Registries.ITEM, Ids.parse("origins:ranged_weapons"));
+    private static final TagKey<Item> RCH_MID = TagKey.create(Registries.ITEM, Ids.parse("rightclickharvest:mid_tier_hoes"));
 
 
-    private static final TagKey<Item> FORGE_AXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryParse("forge:tools/axes"));
-    private static final TagKey<Item> FORGE_JOB_SITE = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryParse("forge:villager_job_sites"));
-    private static final TagKey<Item> FORGE_PICKAXES = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryParse("forge:tools/pickaxes"));
-    private static final TagKey<Item> FORGE_SHOVELS = TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.tryParse("forge:tools/shovels"));
+    private static final TagKey<Item> FORGE_AXES = TagKey.create(Registries.ITEM, Ids.parse("forge:tools/axes"));
+    private static final TagKey<Item> FORGE_JOB_SITE = TagKey.create(Registries.ITEM, Ids.parse("forge:villager_job_sites"));
+    private static final TagKey<Item> FORGE_PICKAXES = TagKey.create(Registries.ITEM, Ids.parse("forge:tools/pickaxes"));
+    private static final TagKey<Item> FORGE_SHOVELS = TagKey.create(Registries.ITEM, Ids.parse("forge:tools/shovels"));
 
     public ItemTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, CompletableFuture<TagLookup<Block>> blockTags, ExistingFileHelper fileHelper) {
         super(output, registriesFuture, blockTags, MOD_ID, fileHelper);
@@ -152,6 +153,11 @@ public class ItemTagGenerator extends ItemTagsProvider {
             tag(ItemTags.ARROWS)
                     .add(item);
             tag(ARROWS)
+                    .add(item);
+        }
+
+        for (Item item : ItemFrames.MOD_ITEM_FRAMES.values()) {
+            tag(ITEM_FRAMES)
                     .add(item);
         }
 

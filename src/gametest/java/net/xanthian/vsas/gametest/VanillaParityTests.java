@@ -35,6 +35,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.xanthian.vsas.Initialise;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.ModItemGroup;
 
 import java.util.*;
@@ -64,7 +65,7 @@ public class VanillaParityTests {
         if (wall) name = name.substring(5);
         name = name.substring(woodOf(id.getPath()).length() + 1);
         if (wall) name = name.equals("torch") ? "wall_torch" : name.replace("_torch", "_wall_torch");
-        return ResourceLocation.tryParse(name);
+        return Ids.parse(name);
     }
 
     private static List<Item> items() {
@@ -166,7 +167,7 @@ public class VanillaParityTests {
         for (Item item : items()) {
             if (!(item instanceof TieredItem tiered) || tiered.getTier() != Tiers.NETHERITE) continue;
             ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
-            ItemStack base = new ItemStack(ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(id.toString().replace("netherite", "diamond"))));
+            ItemStack base = new ItemStack(ForgeRegistries.ITEMS.getValue(Ids.parse(id.toString().replace("netherite", "diamond"))));
             base.enchant(Enchantments.UNBREAKING, 2);
             var table = new SimpleContainer(new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), base, new ItemStack(Items.NETHERITE_INGOT));
             var recipe = level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, table, level).orElse(null);
@@ -339,7 +340,7 @@ public class VanillaParityTests {
             compare(problems, item, "damage after boosting", carrot ? 7 : 1, stack.getDamageValue());
             player.stopRiding();
             mount.discard();
-            if (!stack.is(TagKey.create(Registries.ITEM, ResourceLocation.tryBuild("vsas", carrot ? "carrotonastick" : "fungusonastick")))) problems.add(item + " does not tempt mobs");
+            if (!stack.is(TagKey.create(Registries.ITEM, Ids.mod(carrot ? "carrotonastick" : "fungusonastick")))) problems.add(item + " does not tempt mobs");
         }
         check(context, problems);
     }

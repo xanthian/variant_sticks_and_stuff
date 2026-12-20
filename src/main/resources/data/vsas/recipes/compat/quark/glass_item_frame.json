@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "quark"
+    },
+    {
+      "type": "quark:flag",
+      "flag": "glass_item_frame"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#F#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "forge:glass_panes/colorless"
+    },
+    "F": {
+      "tag": "vsas:item_frames"
+    }
+  },
+  "result": {
+    "item": "quark:glass_item_frame",
+    "count": 2
+  }
+}

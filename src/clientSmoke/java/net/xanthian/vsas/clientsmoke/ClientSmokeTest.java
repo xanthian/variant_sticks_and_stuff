@@ -56,6 +56,11 @@ public class ClientSmokeTest {
         ForgeRegistries.ENTITY_TYPES.getEntries().stream().filter(e -> e.getKey().location().getNamespace().equals(Initialise.MOD_ID)).forEach(e -> {
             if (!client.getEntityRenderDispatcher().renderers.containsKey(e.getValue())) problems.add("no renderer " + e.getKey().location());
         });
+        net.xanthian.vsas.renderer.VariantFrameModels.forEach(model -> check(problems, "frame " + model, client.getModelManager().getModel(model), missing, null));
+        net.xanthian.vsas.entity.EntityInit.ARMOR_STANDS.keySet().forEach(wood -> {
+            var texture = net.xanthian.vsas.renderer.VariantArmorStandRenderer.texture(wood);
+            if (client.getResourceManager().getResource(texture).isEmpty()) problems.add("missing texture " + texture);
+        });
         if (!I18n.get("item.minecraft.bow").equals("Spruce Bow")) problems.add("vanilla renames not applied: " + I18n.get("item.minecraft.bow"));
         Class.forName(AbstractClientPlayer.class.getName()); // applies the FOV mixin
 

@@ -2,11 +2,13 @@ package net.xanthian.vsas;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ItemFrameRenderer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -18,6 +20,8 @@ import net.xanthian.vsas.items.Bows;
 import net.xanthian.vsas.items.Brushes;
 import net.xanthian.vsas.items.Crossbows;
 import net.xanthian.vsas.items.FishingRods;
+import net.xanthian.vsas.renderer.VariantArmorStandRenderer;
+import net.xanthian.vsas.renderer.VariantFrameModels;
 import net.xanthian.vsas.renderer.arrows.*;
 
 import static net.xanthian.vsas.renderer.VariantItemsClientRenderer.*;
@@ -37,6 +41,14 @@ public class ClientInitialise {
         event.registerEntityRenderer(EntityInit.OAK_ARROW, OakArrowRender::new);
         event.registerEntityRenderer(EntityInit.MANGROVE_ARROW, MangroveArrowRender::new);
         event.registerEntityRenderer(EntityInit.WARPED_ARROW, WarpedArrowRender::new);
+        EntityInit.ITEM_FRAMES.values().forEach(type -> event.registerEntityRenderer(type, ItemFrameRenderer::new));
+        EntityInit.GLOW_ITEM_FRAMES.values().forEach(type -> event.registerEntityRenderer(type, ItemFrameRenderer::new));
+        EntityInit.ARMOR_STANDS.forEach((wood, type) -> event.registerEntityRenderer(type, context -> new VariantArmorStandRenderer(context, wood)));
+    }
+
+    @SubscribeEvent
+    public static void registerModels(ModelEvent.RegisterAdditional event) {
+        VariantFrameModels.forEach(event::register);
     }
 
     @SubscribeEvent

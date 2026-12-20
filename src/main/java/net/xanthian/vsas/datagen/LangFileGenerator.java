@@ -1,6 +1,5 @@
 package net.xanthian.vsas.datagen;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -10,6 +9,11 @@ import net.xanthian.vsas.Initialise;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.entity.EntityInit;
 import net.xanthian.vsas.items.*;
+import net.xanthian.vsas.items.itemtypes.VariantArmorStandItem;
+import net.xanthian.vsas.items.itemtypes.VariantItemFrameItem;
+import net.xanthian.vsas.util.Ids;
+
+import java.util.List;
 
 public class LangFileGenerator extends LanguageProvider {
     public LangFileGenerator(PackOutput output) {
@@ -17,7 +21,7 @@ public class LangFileGenerator extends LanguageProvider {
     }
 
     public static String generateBlockDisplayName(String prefix, Block block) {
-        ResourceLocation name = BuiltInRegistries.BLOCK.getKey(block);
+        ResourceLocation name = Ids.of(block);
         String blockName = name.getPath();
         // Check if the block name starts with the specified prefix
         if (blockName.startsWith(prefix)) {
@@ -38,7 +42,7 @@ public class LangFileGenerator extends LanguageProvider {
     }
 
     public static String generateItemDisplayName(String prefix, Item item) {
-        ResourceLocation name = BuiltInRegistries.ITEM.getKey(item);
+        ResourceLocation name = Ids.of(item);
         String itemName = name.getPath();
         if (itemName.startsWith(prefix)) {
             String typeName = itemName.substring(prefix.length());
@@ -109,6 +113,20 @@ public class LangFileGenerator extends LanguageProvider {
         }
 
         // ITEMS
+        for (Item item : ArmorStands.MOD_ARMOR_STANDS.values()) {
+            String name = generateItemDisplayName("armorstands/", item);
+            add(item, name);
+            add(((VariantArmorStandItem) item).getEntityType(), name);
+        }
+
+        for (var frames : List.of(ItemFrames.MOD_ITEM_FRAMES, ItemFrames.MOD_GLOW_ITEM_FRAMES)) {
+            for (Item item : frames.values()) {
+                String name = generateItemDisplayName("itemframes/", item);
+                add(item, name);
+                add(((VariantItemFrameItem) item).getEntityType(), name);
+            }
+        }
+
         for (Item item : Arrows.MOD_ARROWS.values()) {
             add(item, generateItemDisplayName("arrows/", item));
         }

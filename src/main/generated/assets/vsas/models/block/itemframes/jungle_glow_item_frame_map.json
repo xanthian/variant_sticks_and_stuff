@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/glow_item_frame_map",
+  "textures": {
+    "particle": "minecraft:block/jungle_planks",
+    "wood": "minecraft:block/jungle_planks"
+  }
+}

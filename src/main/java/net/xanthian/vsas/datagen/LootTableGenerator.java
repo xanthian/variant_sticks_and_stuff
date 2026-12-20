@@ -10,6 +10,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.xanthian.vsas.Initialise;
 import net.xanthian.vsas.blocks.*;
+import net.xanthian.vsas.util.Ids;
 
 import java.util.Set;
 
@@ -21,7 +22,7 @@ public class LootTableGenerator extends BlockLootSubProvider {
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return ForgeRegistries.BLOCKS.getValues().stream()
-                .filter(block -> ForgeRegistries.BLOCKS.getKey(block).getNamespace().equals(Initialise.MOD_ID))
+                .filter(block -> Ids.of(block).getNamespace().equals(Initialise.MOD_ID))
                 .toList();
     }
 

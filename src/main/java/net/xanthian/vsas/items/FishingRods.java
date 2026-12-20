@@ -3,7 +3,7 @@ package net.xanthian.vsas.items;
 import com.google.common.collect.Maps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.itemtypes.VariantFishingRodItem;
 
@@ -26,9 +26,9 @@ public class FishingRods {
     public static final Item WARPED_FISHING_ROD = registerItem("fishingrods/warped_fishing_rod", new VariantFishingRodItem());
 
     private static Item registerItem(String name, Item item) {
-        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        ResourceLocation identifier = Ids.mod(name);
         MOD_FISHING_RODS.put(identifier, item);
-        return Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name), item);
+        return Registration.item(Ids.mod(name), item);
     }
 
     public static void registerFishingRodItems() {

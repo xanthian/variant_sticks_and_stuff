@@ -1,30 +1,30 @@
 package net.xanthian.vsas.datagen;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.xanthian.vsas.blocks.*;
+import net.xanthian.vsas.util.Ids;
 
 import java.util.concurrent.CompletableFuture;
 
 import static net.xanthian.vsas.Initialise.MOD_ID;
 
 public class BlockTagGenerator extends BlockTagsProvider {
-    private static final TagKey<Block> CAMPFIRES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "campfires"));
-    private static final TagKey<Block> GRINDSTONES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "grindstones"));
-    private static final TagKey<Block> LADDERS = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "ladders"));
-    private static final TagKey<Block> REDSTONE_TORCHES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "redstone_torches"));
-    private static final TagKey<Block> SOUL_CAMPFIRES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "soul_campfires"));
-    private static final TagKey<Block> SOUL_TORCHES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "soul_torches"));
-    private static final TagKey<Block> TORCHES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "torches"));
-    private static final TagKey<Block> WALL_SOUL_TORCHES = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryBuild(MOD_ID, "wall_soul_torches"));
-    private static final TagKey<Block> FORGE_JOB_SITE = TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.tryParse("forge:villager_job_sites"));
+    private static final TagKey<Block> CAMPFIRES = TagKey.create(Registries.BLOCK, Ids.mod("campfires"));
+    private static final TagKey<Block> GRINDSTONES = TagKey.create(Registries.BLOCK, Ids.mod("grindstones"));
+    private static final TagKey<Block> LADDERS = TagKey.create(Registries.BLOCK, Ids.mod("ladders"));
+    private static final TagKey<Block> REDSTONE_TORCHES = TagKey.create(Registries.BLOCK, Ids.mod("redstone_torches"));
+    private static final TagKey<Block> SOUL_CAMPFIRES = TagKey.create(Registries.BLOCK, Ids.mod("soul_campfires"));
+    private static final TagKey<Block> SOUL_TORCHES = TagKey.create(Registries.BLOCK, Ids.mod("soul_torches"));
+    private static final TagKey<Block> TORCHES = TagKey.create(Registries.BLOCK, Ids.mod("torches"));
+    private static final TagKey<Block> WALL_SOUL_TORCHES = TagKey.create(Registries.BLOCK, Ids.mod("wall_soul_torches"));
+    private static final TagKey<Block> FORGE_JOB_SITE = TagKey.create(Registries.BLOCK, Ids.parse("forge:villager_job_sites"));
 
     public BlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, ExistingFileHelper fileHelper) {
         super(output, registriesFuture, MOD_ID, fileHelper);

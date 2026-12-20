@@ -1,7 +1,6 @@
 package net.xanthian.vsas;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -24,6 +23,7 @@ public class Initialise {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(this::register);
         modBus.addListener(this::commonSetup);
+        modBus.addListener(EntityInit::registerAttributes);
 
         MinecraftForge.EVENT_BUS.addListener(LootTableModifiers::modifyLootTables);
         MinecraftForge.EVENT_BUS.addListener(ModPOITypes::onServerAboutToStart);
@@ -39,7 +39,7 @@ public class Initialise {
         } else if (event.getRegistryKey().equals(Registries.ENTITY_TYPE)) {
             EntityInit.init();
         } else if (event.getRegistryKey().equals(Registries.CREATIVE_MODE_TAB)) {
-            event.register(Registries.CREATIVE_MODE_TAB, ResourceLocation.tryBuild(MOD_ID, "variant_sticks_and_stuff"), () -> ModItemGroup.ITEM_GROUP);
+            event.register(Registries.CREATIVE_MODE_TAB, Ids.mod("variant_sticks_and_stuff"), () -> ModItemGroup.ITEM_GROUP);
         }
     }
 
@@ -61,6 +61,7 @@ public class Initialise {
     private void registerItems() {
         Registration.registerBlockItems();
 
+        ArmorStands.registerArmorStandItems();
         Arrows.registerArrowItems();
         Axes.registerAxeItems();
         Bows.registerBowItems();
@@ -68,6 +69,7 @@ public class Initialise {
         Crossbows.registerCrossBowItems();
         FishingRods.registerFishingRodItems();
         Hoes.registerHoeItems();
+        ItemFrames.registerItemFrameItems();
         OnAStick.registerOnAStickItems();
         Pickaxes.registerPickaxeItems();
         Shovels.registerShovelItems();

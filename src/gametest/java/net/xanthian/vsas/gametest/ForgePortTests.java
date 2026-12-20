@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -43,6 +42,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.xanthian.vsas.Initialise;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
+import net.xanthian.vsas.util.Ids;
 
 import java.util.*;
 
@@ -243,7 +243,7 @@ public class ForgePortTests {
         Map<String, Item> leaves = Map.of("acacia", Sticks.ACACIA_STICK, "birch", Sticks.BIRCH_STICK, "cherry", Sticks.CHERRY_STICK,
                 "dark_oak", Sticks.DARK_OAK_STICK, "jungle", Sticks.JUNGLE_STICK, "mangrove", Sticks.MANGROVE_STICK, "spruce", Sticks.SPRUCE_STICK);
         leaves.forEach((wood, stick) -> {
-            BlockState state = BuiltInRegistries.BLOCK.get(ResourceLocation.tryParse(wood + "_leaves")).defaultBlockState();
+            BlockState state = BuiltInRegistries.BLOCK.get(Ids.parse(wood + "_leaves")).defaultBlockState();
             boolean found = false;
             for (int i = 0; i < 2000 && !found; i++) {
                 found = Block.getDrops(state, level, BlockPos.ZERO, null).stream().anyMatch(s -> s.is(stick));
@@ -252,7 +252,7 @@ public class ForgePortTests {
         });
         var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
         for (String chest : List.of("cartographer", "fletcher", "toolsmith")) {
-            var table = level.getServer().getLootData().getLootTable(ResourceLocation.tryParse("chests/village/village_" + chest));
+            var table = level.getServer().getLootData().getLootTable(Ids.parse("chests/village/village_" + chest));
             Set<Item> seen = new HashSet<>();
             for (int i = 0; i < 200; i++) table.getRandomItems(params, s -> seen.add(s.getItem()));
             context.assertTrue(seen.containsAll(Sticks.MOD_STICKS.values()), chest + " chest is missing sticks");

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/item_frame_map",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

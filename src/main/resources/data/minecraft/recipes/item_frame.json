@@ -1,19 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "###",
-    "#X#",
-    "###"
-  ],
+  "category": "misc",
   "key": {
     "#": {
-      "tag": "vsas:sticks"
+      "item": "vsas:sticks/birch_stick"
     },
     "X": {
       "item": "minecraft:leather"
     }
   },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
   "result": {
     "item": "minecraft:item_frame"
-  }
+  },
+  "show_notification": true
 }

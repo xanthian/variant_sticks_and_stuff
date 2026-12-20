@@ -27,7 +27,7 @@ public enum VariantMaterials implements Tier {
     private final float miningSpeed;
     private final float attackDamage;
     private final int enchantability;
-    private final Supplier repairIngredient;
+    private final Supplier<Ingredient> repairIngredient;
 
     VariantMaterials(int miningLevel, int itemDurability,
                      float miningSpeed, float attackDamage, int enchantability, Supplier<Ingredient> repairIngredient) {
@@ -45,27 +45,35 @@ public enum VariantMaterials implements Tier {
         return tier == Tiers.NETHERITE ? properties.fireResistant() : properties;
     }
 
+    @Override
     public int getUses() {
         return this.itemDurability;
     }
 
+    @Override
     public float getSpeed() {
         return this.miningSpeed;
     }
 
+    @Override
     public float getAttackDamageBonus() {
         return this.attackDamage;
     }
 
+    /** Deprecated by Forge, but every tier still has to have it. */
+    @SuppressWarnings("deprecation")
+    @Override
     public int getLevel() {
         return this.miningLevel;
     }
 
+    @Override
     public int getEnchantmentValue() {
         return this.enchantability;
     }
 
+    @Override
     public Ingredient getRepairIngredient() {
-        return (Ingredient) this.repairIngredient.get();
+        return this.repairIngredient.get();
     }
 }

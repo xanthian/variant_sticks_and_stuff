@@ -1,5 +1,6 @@
 package net.xanthian.vsas.datagen;
 
+import com.google.gson.JsonObject;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.models.BlockModelGenerators;
@@ -22,6 +23,8 @@ import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
+import net.xanthian.vsas.renderer.VariantFrameModels;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.ModModel;
 import net.xanthian.vsas.util.ModTextureKey;
 
@@ -35,7 +38,7 @@ public class ModelGenerator extends ModModelProvider {
     }
 
     public static ResourceLocation getMCBlockId(String id) {
-        return ResourceLocation.tryParse(id);
+        return Ids.parse(id);
     }
 
     @Override
@@ -134,6 +137,26 @@ public class ModelGenerator extends ModModelProvider {
 
     @Override
     protected void generateItemModels(ItemModelGenerators itemModelGenerator) {
+
+        for (Item stands : ArmorStands.MOD_ARMOR_STANDS.values()) {
+            itemModelGenerator.generateFlatItem(stands, ModelTemplates.FLAT_ITEM);
+        }
+
+        for (String wood : ItemFrames.WOODS) {
+            for (boolean glowing : new boolean[]{false, true}) {
+                itemModelGenerator.generateFlatItem(ItemFrames.byWood(wood, glowing), ModelTemplates.FLAT_ITEM);
+                for (boolean map : new boolean[]{false, true}) {
+                    // The vanilla frame with other planks.
+                    JsonObject textures = new JsonObject();
+                    textures.addProperty("particle", "minecraft:block/" + wood + "_planks");
+                    textures.addProperty("wood", "minecraft:block/" + wood + "_planks");
+                    JsonObject model = new JsonObject();
+                    model.addProperty("parent", "minecraft:block/" + (glowing ? "glow_item_frame" : "item_frame") + (map ? "_map" : ""));
+                    model.add("textures", textures);
+                    itemModelGenerator.output.accept(VariantFrameModels.get(wood, glowing, map), () -> model);
+                }
+            }
+        }
 
         for (Item arrows : Arrows.MOD_ARROWS.values()) {
             itemModelGenerator.generateFlatItem(arrows, ModelTemplates.FLAT_ITEM);

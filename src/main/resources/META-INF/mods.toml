@@ -24,3 +24,11 @@ mandatory=true
 versionRange="[1.20.1,1.20.2)"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.vsas]]
+modId="quark"
+mandatory=false
+versionRange="[0,)"
+# Some of its recipes are replaced, so that they do not take ours.
+ordering="AFTER"
+side="BOTH"

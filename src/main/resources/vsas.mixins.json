@@ -5,14 +5,18 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "vsas.refmap.json",
   "mixins": [
+    "ArmorStandItemMixin",
+    "ArmorStandMixin",
     "BlockEntityTypeMixin",
     "GrindstoneScreenHandlerMixin",
+    "HangingEntityItemMixin",
     "PigEntityMixin",
     "StriderEntityMixin",
     "TippedArrowRecipeMixin"
   ],
   "client": [
-    "AbstractClientPlayerEntityMixin"
+    "AbstractClientPlayerEntityMixin",
+    "ItemFrameRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

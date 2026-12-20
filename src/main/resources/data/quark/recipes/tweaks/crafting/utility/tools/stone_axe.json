@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "quark"
+    },
+    {
+      "type": "quark:flag",
+      "flag": "better_stone_tools"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XX",
+    "X#",
+    " #"
+  ],
+  "key": {
+    "#": {
+      "type": "forge:difference",
+      "base": {
+        "tag": "forge:rods/wooden"
+      },
+      "subtracted": {
+        "tag": "vsas:sticks"
+      }
+    },
+    "X": {
+      "tag": "quark:stone_tool_materials"
+    }
+  },
+  "result": {
+    "item": "minecraft:stone_axe"
+  }
+}

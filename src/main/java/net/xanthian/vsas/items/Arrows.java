@@ -4,7 +4,7 @@ import com.google.common.collect.Maps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.Item;
-import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.items.arrows.*;
 import net.xanthian.vsas.items.itemtypes.VariantTippedArrowItem;
@@ -29,10 +29,10 @@ public class Arrows {
     public static final ArrowItem WARPED_ARROW_ITEM = registerItem("arrows/warped_arrow", new WarpedArrowItem());
 
     private static ArrowItem registerItem(String name, ArrowItem item) {
-        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        ResourceLocation identifier = Ids.mod(name);
         MOD_ARROWS.put(identifier, item);
         Registration.item(identifier, item);
-        MOD_TIPPED_ARROWS.put(item, Registration.item(ResourceLocation.tryBuild(Initialise.MOD_ID, name.replace("_arrow", "_tipped_arrow")), new VariantTippedArrowItem(item)));
+        MOD_TIPPED_ARROWS.put(item, Registration.item(Ids.mod(name.replace("_arrow", "_tipped_arrow")), new VariantTippedArrowItem(item)));
         return item;
     }
 

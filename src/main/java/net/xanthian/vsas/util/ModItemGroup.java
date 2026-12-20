@@ -19,6 +19,9 @@ public class ModItemGroup {
                     .icon(() -> new ItemStack(Axes.MANGROVE_DIAMOND_AXE))
                     .displayItems((context, entries) -> {
                         entries.accept(Arrows.ACACIA_ARROW_ITEM);
+                        entries.accept(ArmorStands.ACACIA_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("acacia", false));
+                        entries.accept(ItemFrames.byWood("acacia", true));
                         entries.accept(Axes.ACACIA_WOODEN_AXE);
                         entries.accept(Axes.ACACIA_STONE_AXE);
                         entries.accept(Axes.ACACIA_IRON_AXE);
@@ -70,6 +73,9 @@ public class ModItemGroup {
                         entries.accept(Torches.ACACIA_TORCH);
 
                         entries.accept(Arrows.BAMBOO_ARROW_ITEM);
+                        entries.accept(ArmorStands.BAMBOO_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("bamboo", false));
+                        entries.accept(ItemFrames.byWood("bamboo", true));
                         entries.accept(Axes.BAMBOO_WOODEN_AXE);
                         entries.accept(Axes.BAMBOO_STONE_AXE);
                         entries.accept(Axes.BAMBOO_IRON_AXE);
@@ -121,6 +127,7 @@ public class ModItemGroup {
                         entries.accept(Torches.BAMBOO_TORCH);
 
                         entries.accept(Arrows.BIRCH_ARROW_ITEM);
+                        entries.accept(ArmorStands.BIRCH_ARMOR_STAND);
                         entries.accept(Axes.BIRCH_WOODEN_AXE);
                         entries.accept(Axes.BIRCH_STONE_AXE);
                         entries.accept(Axes.BIRCH_IRON_AXE);
@@ -172,6 +179,9 @@ public class ModItemGroup {
                         entries.accept(Torches.BIRCH_TORCH);
 
                         entries.accept(Arrows.CHERRY_ARROW_ITEM);
+                        entries.accept(ArmorStands.CHERRY_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("cherry", false));
+                        entries.accept(ItemFrames.byWood("cherry", true));
                         entries.accept(Axes.CHERRY_WOODEN_AXE);
                         entries.accept(Axes.CHERRY_STONE_AXE);
                         entries.accept(Axes.CHERRY_IRON_AXE);
@@ -223,6 +233,9 @@ public class ModItemGroup {
                         entries.accept(Torches.CHERRY_TORCH);
 
                         entries.accept(Arrows.CRIMSON_ARROW_ITEM);
+                        entries.accept(ArmorStands.CRIMSON_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("crimson", false));
+                        entries.accept(ItemFrames.byWood("crimson", true));
                         entries.accept(Axes.CRIMSON_WOODEN_AXE);
                         entries.accept(Axes.CRIMSON_STONE_AXE);
                         entries.accept(Axes.CRIMSON_IRON_AXE);
@@ -274,6 +287,9 @@ public class ModItemGroup {
                         entries.accept(Torches.CRIMSON_TORCH);
 
                         entries.accept(Arrows.DARK_OAK_ARROW_ITEM);
+                        entries.accept(ArmorStands.DARK_OAK_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("dark_oak", false));
+                        entries.accept(ItemFrames.byWood("dark_oak", true));
                         entries.accept(Axes.DARK_OAK_WOODEN_AXE);
                         entries.accept(Axes.DARK_OAK_STONE_AXE);
                         entries.accept(Axes.DARK_OAK_IRON_AXE);
@@ -325,6 +341,9 @@ public class ModItemGroup {
                         entries.accept(Torches.DARK_OAK_TORCH);
 
                         entries.accept(Arrows.JUNGLE_ARROW_ITEM);
+                        entries.accept(ArmorStands.JUNGLE_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("jungle", false));
+                        entries.accept(ItemFrames.byWood("jungle", true));
                         entries.accept(Axes.JUNGLE_WOODEN_AXE);
                         entries.accept(Axes.JUNGLE_STONE_AXE);
                         entries.accept(Axes.JUNGLE_IRON_AXE);
@@ -376,6 +395,9 @@ public class ModItemGroup {
                         entries.accept(Torches.JUNGLE_TORCH);
 
                         entries.accept(Arrows.MANGROVE_ARROW_ITEM);
+                        entries.accept(ArmorStands.MANGROVE_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("mangrove", false));
+                        entries.accept(ItemFrames.byWood("mangrove", true));
                         entries.accept(Axes.MANGROVE_WOODEN_AXE);
                         entries.accept(Axes.MANGROVE_STONE_AXE);
                         entries.accept(Axes.MANGROVE_IRON_AXE);
@@ -427,6 +449,8 @@ public class ModItemGroup {
                         entries.accept(Torches.MANGROVE_TORCH);
 
                         entries.accept(Arrows.OAK_ARROW_ITEM);
+                        entries.accept(ItemFrames.byWood("oak", false));
+                        entries.accept(ItemFrames.byWood("oak", true));
                         entries.accept(Items.WOODEN_AXE);
                         entries.accept(Items.STONE_AXE);
                         entries.accept(Items.IRON_AXE);
@@ -478,6 +502,9 @@ public class ModItemGroup {
                         entries.accept(Blocks.TORCH);
 
                         entries.accept(Items.ARROW);
+                        entries.accept(ArmorStands.SPRUCE_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("spruce", false));
+                        entries.accept(ItemFrames.byWood("spruce", true));
                         entries.accept(Axes.SPRUCE_WOODEN_AXE);
                         entries.accept(Axes.SPRUCE_STONE_AXE);
                         entries.accept(Axes.SPRUCE_IRON_AXE);
@@ -529,6 +556,9 @@ public class ModItemGroup {
                         entries.accept(Torches.SPRUCE_TORCH);
 
                         entries.accept(Arrows.WARPED_ARROW_ITEM);
+                        entries.accept(ArmorStands.WARPED_ARMOR_STAND);
+                        entries.accept(ItemFrames.byWood("warped", false));
+                        entries.accept(ItemFrames.byWood("warped", true));
                         entries.accept(Axes.WARPED_WOODEN_AXE);
                         entries.accept(Axes.WARPED_STONE_AXE);
                         entries.accept(Axes.WARPED_IRON_AXE);

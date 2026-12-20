@@ -10,11 +10,12 @@ import net.minecraftforge.registries.GameData;
 import net.xanthian.vsas.blocks.Grindstones;
 
 import java.util.Map;
+import java.util.Objects;
 
 public class ModPOITypes {
 
     public static void init() {
-        PoiType weaponsmith = ForgeRegistries.POI_TYPES.getValue(PoiTypes.WEAPONSMITH.location());
+        PoiType weaponsmith = Objects.requireNonNull(ForgeRegistries.POI_TYPES.getValue(PoiTypes.WEAPONSMITH.location()));
         Map<BlockState, PoiType> poiStatesToType = GameData.getBlockStatePointOfInterestTypeMap();
 
         for (Block block : Grindstones.MOD_GRINDSTONES.values()) {

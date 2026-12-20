@@ -6,7 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.Block;
-import net.xanthian.vsas.Initialise;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.Registration;
 import net.xanthian.vsas.blocks.blocktypes.VariantSoulTorchBlock;
 import net.xanthian.vsas.blocks.blocktypes.VariantWallSoulTorchBlock;
@@ -52,12 +52,12 @@ public class SoulTorches {
     }
 
     private static void initTorchBlock(String torchName, Block torch, String wallTorchName, Block wallTorch) {
-        ResourceLocation identifier = ResourceLocation.tryBuild(Initialise.MOD_ID, torchName);
-        ResourceLocation identifier2 = ResourceLocation.tryBuild(Initialise.MOD_ID, wallTorchName);
+        ResourceLocation identifier = Ids.mod(torchName);
+        ResourceLocation identifier2 = Ids.mod(wallTorchName);
         MOD_SOUL_TORCHES.put(identifier, torch);
         MOD_SOUL_WALL_TORCHES.put(identifier2, wallTorch);
-        Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, torchName), torch);
-        Registration.block(ResourceLocation.tryBuild(Initialise.MOD_ID, wallTorchName), wallTorch);
-        Registration.blockItem(ResourceLocation.tryBuild(Initialise.MOD_ID, torchName), () -> new StandingAndWallBlockItem(torch, wallTorch, new Item.Properties(), Direction.DOWN));
+        Registration.block(Ids.mod(torchName), torch);
+        Registration.block(Ids.mod(wallTorchName), wallTorch);
+        Registration.blockItem(Ids.mod(torchName), () -> new StandingAndWallBlockItem(torch, wallTorch, new Item.Properties(), Direction.DOWN));
     }
 }

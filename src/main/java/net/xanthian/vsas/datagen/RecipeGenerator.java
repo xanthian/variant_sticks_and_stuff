@@ -1,5 +1,6 @@
 package net.xanthian.vsas.datagen;
 
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -9,7 +10,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.xanthian.vsas.Initialise;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
@@ -17,8 +17,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.xanthian.vsas.blocks.*;
 import net.xanthian.vsas.items.*;
+import net.xanthian.vsas.util.Ids;
 import net.xanthian.vsas.util.ModItemTags;
 
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public class RecipeGenerator extends RecipeProvider {
@@ -28,7 +30,7 @@ public class RecipeGenerator extends RecipeProvider {
 
     // Recipe names given as plain strings would otherwise end up in the minecraft namespace.
     private static ResourceLocation modId(String name) {
-        return ResourceLocation.tryBuild(Initialise.MOD_ID, name);
+        return Ids.mod(name);
     }
 
     protected static void netheriteSmithing(Consumer<FinishedRecipe> exporter, Item input, RecipeCategory category, Item result) {
@@ -293,6 +295,27 @@ public class RecipeGenerator extends RecipeProvider {
                 .unlockedBy("has_stone_slab", has(Blocks.STONE_SLAB)).save(exporter);
     }
 
+    public static void offerItemFrameRecipe(Consumer<FinishedRecipe> exporter, ItemLike frame, ItemLike stick) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, frame)
+                .define('#', stick).define('X', Items.LEATHER)
+                .pattern("###").pattern("#X#").pattern("###")
+                .unlockedBy("has_leather", has(Items.LEATHER)).save(exporter);
+    }
+
+    public static void offerGlowItemFrameRecipe(Consumer<FinishedRecipe> exporter, ItemLike glowFrame, ItemLike frame) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, glowFrame)
+                .requires(frame).requires(Items.GLOW_INK_SAC)
+                .unlockedBy("has_item_frame", has(frame))
+                .unlockedBy("has_glow_ink_sac", has(Items.GLOW_INK_SAC)).save(exporter);
+    }
+
+    public static void offerArmorStandRecipe(Consumer<FinishedRecipe> exporter, ItemLike stand, ItemLike stick) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, stand)
+                .define('/', stick).define('_', Items.SMOOTH_STONE_SLAB)
+                .pattern("///").pattern(" / ").pattern("/_/")
+                .unlockedBy("has_stone_slab", has(Items.SMOOTH_STONE_SLAB)).save(exporter);
+    }
+
     public static void offerLadderRecipe(Consumer<FinishedRecipe> exporter, ItemLike ladder, ItemLike stick) {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ladder, 3)
                 .define('#', stick)
@@ -408,6 +431,13 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.ACACIA_CAMPFIRE, Blocks.ACACIA_LOG, Sticks.ACACIA_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.ACACIA_SOUL_CAMPFIRE, Blocks.ACACIA_LOG, Sticks.ACACIA_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.ACACIA_GRINDSTONE, Sticks.ACACIA_STICK, Blocks.ACACIA_PLANKS);
+        for (String wood : ItemFrames.WOODS) {
+            ItemLike stick = wood.equals("oak") ? Items.STICK : Objects.requireNonNull(Sticks.MOD_STICKS.get(Ids.mod("sticks/" + wood + "_stick")), wood);
+            offerItemFrameRecipe(exporter, ItemFrames.byWood(wood, false), stick);
+            offerGlowItemFrameRecipe(exporter, ItemFrames.byWood(wood, true), ItemFrames.byWood(wood, false));
+        }
+
+        offerArmorStandRecipe(exporter, ArmorStands.ACACIA_ARMOR_STAND, Sticks.ACACIA_STICK);
         offerLadderRecipe(exporter, Ladders.ACACIA_LADDER, Sticks.ACACIA_STICK);
         offerLeverRecipe(exporter, Levers.ACACIA_LEVER, Sticks.ACACIA_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.ACACIA_ACTIVATOR_RAIL, RedstoneTorches.ACACIA_REDSTONE_TORCH, Sticks.ACACIA_STICK, Rails.ACACIA_RAIL);
@@ -461,6 +491,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.BAMBOO_CAMPFIRE, Blocks.BAMBOO_MOSAIC, Sticks.BAMBOO_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.BAMBOO_SOUL_CAMPFIRE, Blocks.BAMBOO_MOSAIC, Sticks.BAMBOO_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.BAMBOO_GRINDSTONE, Sticks.BAMBOO_STICK, Blocks.BAMBOO_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.BAMBOO_ARMOR_STAND, Sticks.BAMBOO_STICK);
         offerLadderRecipe(exporter, Ladders.BAMBOO_LADDER, Sticks.BAMBOO_STICK);
         offerLeverRecipe(exporter, Levers.BAMBOO_LEVER, Sticks.BAMBOO_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.BAMBOO_ACTIVATOR_RAIL, RedstoneTorches.BAMBOO_REDSTONE_TORCH, Sticks.BAMBOO_STICK, Rails.BAMBOO_RAIL);
@@ -514,6 +545,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.BIRCH_CAMPFIRE, Blocks.BIRCH_LOG, Sticks.BIRCH_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.BIRCH_SOUL_CAMPFIRE, Blocks.BIRCH_LOG, Sticks.BIRCH_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.BIRCH_GRINDSTONE, Sticks.BIRCH_STICK, Blocks.BIRCH_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.BIRCH_ARMOR_STAND, Sticks.BIRCH_STICK);
         offerLadderRecipe(exporter, Ladders.BIRCH_LADDER, Sticks.BIRCH_STICK);
         offerLeverRecipe(exporter, Levers.BIRCH_LEVER, Sticks.BIRCH_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.BIRCH_ACTIVATOR_RAIL, RedstoneTorches.BIRCH_REDSTONE_TORCH, Sticks.BIRCH_STICK, Rails.BIRCH_RAIL);
@@ -567,6 +599,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.CHERRY_CAMPFIRE, Blocks.CHERRY_LOG, Sticks.CHERRY_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.CHERRY_SOUL_CAMPFIRE, Blocks.CHERRY_LOG, Sticks.CHERRY_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.CHERRY_GRINDSTONE, Sticks.CHERRY_STICK, Blocks.CHERRY_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.CHERRY_ARMOR_STAND, Sticks.CHERRY_STICK);
         offerLadderRecipe(exporter, Ladders.CHERRY_LADDER, Sticks.CHERRY_STICK);
         offerLeverRecipe(exporter, Levers.CHERRY_LEVER, Sticks.CHERRY_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.CHERRY_ACTIVATOR_RAIL, RedstoneTorches.CHERRY_REDSTONE_TORCH, Sticks.CHERRY_STICK, Rails.CHERRY_RAIL);
@@ -620,6 +653,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.CRIMSON_CAMPFIRE, Blocks.CRIMSON_STEM, Sticks.CRIMSON_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.CRIMSON_SOUL_CAMPFIRE, Blocks.CRIMSON_STEM, Sticks.CRIMSON_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.CRIMSON_GRINDSTONE, Sticks.CRIMSON_STICK, Blocks.CRIMSON_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.CRIMSON_ARMOR_STAND, Sticks.CRIMSON_STICK);
         offerLadderRecipe(exporter, Ladders.CRIMSON_LADDER, Sticks.CRIMSON_STICK);
         offerLeverRecipe(exporter, Levers.CRIMSON_LEVER, Sticks.CRIMSON_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.CRIMSON_ACTIVATOR_RAIL, RedstoneTorches.CRIMSON_REDSTONE_TORCH, Sticks.CRIMSON_STICK, Rails.CRIMSON_RAIL);
@@ -673,6 +707,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.DARK_OAK_CAMPFIRE, Blocks.DARK_OAK_LOG, Sticks.DARK_OAK_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.DARK_OAK_SOUL_CAMPFIRE, Blocks.DARK_OAK_LOG, Sticks.DARK_OAK_STICK);
         //offerGrindstoneRecipe(exporter, Grindstones.DARK_OAK_GRINDSTONE, Sticks.DARK_OAK_STICK, Blocks.DARK_OAK_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.DARK_OAK_ARMOR_STAND, Sticks.DARK_OAK_STICK);
         offerLadderRecipe(exporter, Ladders.DARK_OAK_LADDER, Sticks.DARK_OAK_STICK);
         offerLeverRecipe(exporter, Levers.DARK_OAK_LEVER, Sticks.DARK_OAK_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.DARK_OAK_ACTIVATOR_RAIL, RedstoneTorches.DARK_OAK_REDSTONE_TORCH, Sticks.DARK_OAK_STICK, Rails.DARK_OAK_RAIL);
@@ -726,6 +761,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.JUNGLE_CAMPFIRE, Blocks.JUNGLE_LOG, Sticks.JUNGLE_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.JUNGLE_SOUL_CAMPFIRE, Blocks.JUNGLE_LOG, Sticks.JUNGLE_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.JUNGLE_GRINDSTONE, Sticks.JUNGLE_STICK, Blocks.JUNGLE_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.JUNGLE_ARMOR_STAND, Sticks.JUNGLE_STICK);
         offerLadderRecipe(exporter, Ladders.JUNGLE_LADDER, Sticks.JUNGLE_STICK);
         offerLeverRecipe(exporter, Levers.JUNGLE_LEVER, Sticks.JUNGLE_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.JUNGLE_ACTIVATOR_RAIL, RedstoneTorches.JUNGLE_REDSTONE_TORCH, Sticks.JUNGLE_STICK, Rails.JUNGLE_RAIL);
@@ -779,6 +815,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.MANGROVE_CAMPFIRE, Blocks.MANGROVE_LOG, Sticks.MANGROVE_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.MANGROVE_SOUL_CAMPFIRE, Blocks.MANGROVE_LOG, Sticks.MANGROVE_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.MANGROVE_GRINDSTONE, Sticks.MANGROVE_STICK, Blocks.MANGROVE_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.MANGROVE_ARMOR_STAND, Sticks.MANGROVE_STICK);
         offerLadderRecipe(exporter, Ladders.MANGROVE_LADDER, Sticks.MANGROVE_STICK);
         offerLeverRecipe(exporter, Levers.MANGROVE_LEVER, Sticks.MANGROVE_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.MANGROVE_ACTIVATOR_RAIL, RedstoneTorches.MANGROVE_REDSTONE_TORCH, Sticks.MANGROVE_STICK, Rails.MANGROVE_RAIL);
@@ -885,6 +922,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.SPRUCE_CAMPFIRE, Blocks.SPRUCE_LOG, Sticks.SPRUCE_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.SPRUCE_SOUL_CAMPFIRE, Blocks.SPRUCE_LOG, Sticks.SPRUCE_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.SPRUCE_GRINDSTONE, Sticks.SPRUCE_STICK, Blocks.SPRUCE_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.SPRUCE_ARMOR_STAND, Sticks.SPRUCE_STICK);
         offerLadderRecipe(exporter, Ladders.SPRUCE_LADDER, Sticks.SPRUCE_STICK);
         offerLeverRecipe(exporter, Levers.SPRUCE_LEVER, Sticks.SPRUCE_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.SPRUCE_ACTIVATOR_RAIL, RedstoneTorches.SPRUCE_REDSTONE_TORCH, Sticks.SPRUCE_STICK, Rails.SPRUCE_RAIL);
@@ -938,6 +976,7 @@ public class RecipeGenerator extends RecipeProvider {
         offerCampfireRecipe(exporter, Campfires.WARPED_CAMPFIRE, Blocks.WARPED_STEM, Sticks.WARPED_STICK);
         offerSoulCampfireRecipe(exporter, SoulCampfires.WARPED_SOUL_CAMPFIRE, Blocks.WARPED_STEM, Sticks.WARPED_STICK);
         offerGrindstoneRecipe(exporter, Grindstones.WARPED_GRINDSTONE, Sticks.WARPED_STICK, Blocks.WARPED_PLANKS);
+        offerArmorStandRecipe(exporter, ArmorStands.WARPED_ARMOR_STAND, Sticks.WARPED_STICK);
         offerLadderRecipe(exporter, Ladders.WARPED_LADDER, Sticks.WARPED_STICK);
         offerLeverRecipe(exporter, Levers.WARPED_LEVER, Sticks.WARPED_STICK);
         offerActivatorRailRecipe(exporter, ActivatorRails.WARPED_ACTIVATOR_RAIL, RedstoneTorches.WARPED_REDSTONE_TORCH, Sticks.WARPED_STICK, Rails.WARPED_RAIL);

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/item_frame",
+  "textures": {
+    "particle": "minecraft:block/acacia_planks",
+    "wood": "minecraft:block/acacia_planks"
+  }
+}

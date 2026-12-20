@@ -48,6 +48,7 @@ public class VariantFishingRodItem extends FishingRodItem {
         return InteractionResultHolder.sidedSuccess(itemStack, world.isClientSide());
     }
 
+    @Override
     public int getEnchantmentValue() {
         return 1;
     }

@@ -127,9 +127,7 @@ public class InteractionTests {
             expect(context, problems, Items.SPECTRAL_ARROW, arrow, grid(null, g, null, g, arrow, g, null, g, null));
         }
         for (Item a : sticks()) for (Item b : sticks()) {
-            expect(context, problems, Items.ITEM_FRAME, a + " and " + b, grid(a, b, a, b, Items.LEATHER, b, a, b, a));
             expect(context, problems, Items.PAINTING, a + " and " + b, grid(a, b, a, b, Items.WHITE_WOOL, b, a, b, a));
-            expect(context, problems, Items.ARMOR_STAND, a + " and " + b, grid(a, b, a, null, b, null, a, Items.SMOOTH_STONE_SLAB, b));
         }
         for (Item item : ForgeRegistries.ITEMS.getValues()) {
             if (!ForgeRegistries.ITEMS.getKey(item).getNamespace().equals(Initialise.MOD_ID) || !(item instanceof TieredItem tiered)) continue;
