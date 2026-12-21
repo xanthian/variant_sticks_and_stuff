@@ -119,9 +119,9 @@ public class EveryCompatModule extends SimpleModule {
 
     private void campfire(String name, Supplier<Block> base, int fireDamage, Block vanilla, String tag) {
         var set = block(name, base, wood -> new VariantCampfireBlock(fireDamage, BlockBehaviour.Properties.copy(vanilla)));
-        texture(set, "block/campfires/acacia_campfire_log", PaletteStrategies.LOG_SIDE_STANDARD);
-        texture(set, "block/campfires/acacia_" + name + "_log_lit", PaletteStrategies.LOG_SIDE_STANDARD);
-        texture(set, "item/campfires/acacia_" + name, PaletteStrategies.LOG_SIDE_STANDARD);
+        texture(set, "block/campfires/acacia_campfire_log", PaletteStrategies.PLANKS_STANDARD);
+        texture(set, "block/campfires/acacia_" + name + "_log_lit", PaletteStrategies.PLANKS_STANDARD);
+        texture(set, "item/campfires/acacia_" + name, PaletteStrategies.PLANKS_STANDARD);
         tag(set, tag);
         set.noDrops();
         this.campfires.add(this.addBlocks(set));
