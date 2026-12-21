@@ -205,6 +205,12 @@ public class EveryCompatModule extends SimpleModule {
                 sink.addItemModel(Ids.of(item), model);
             });
         }
+        // The burning logs are animated, but the animation that Every Compat writes shows all frames at once.
+        for (var set : this.campfires) {
+            ResourceLocation base = Ids.of(set.getBaseBlock());
+            byte[] animation = read(manager, base.withPath(path -> "textures/block/" + path + "_log_lit.png.mcmeta")).getBytes(StandardCharsets.UTF_8);
+            set.blocks.values().forEach(block -> sink.addBytes(inFolder(Ids.of(block), "campfires").withSuffix("_log_lit"), animation, ResType.BLOCK_MCMETA));
+        }
     }
 
     /** Only the campfires need this, as the others drop themselves. */
