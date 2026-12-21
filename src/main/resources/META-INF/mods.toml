@@ -32,3 +32,10 @@ versionRange="[0,)"
 # Some of its recipes are replaced, so that they do not take ours.
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.vsas]]
+modId="everycomp"
+mandatory=false
+versionRange="[1.20-2.9.30,)"
+ordering="AFTER"
+side="BOTH"

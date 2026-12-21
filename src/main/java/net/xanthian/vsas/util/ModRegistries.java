@@ -19,7 +19,7 @@ public class ModRegistries {
         if (burnTime != null) event.setBurnTime(burnTime);
     }
 
-    private static void add(ItemLike item, int burnTime) {
+    public static void add(ItemLike item, int burnTime) {
         FUELS.put(item.asItem(), burnTime);
     }
 

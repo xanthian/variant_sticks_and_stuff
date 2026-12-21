@@ -14,6 +14,7 @@ import net.xanthian.vsas.items.itemtypes.VariantItemFrameItem;
 import net.xanthian.vsas.util.Ids;
 
 import java.util.List;
+import java.util.Locale;
 
 public class LangFileGenerator extends LanguageProvider {
     public LangFileGenerator(PackOutput output) {
@@ -60,6 +61,13 @@ public class LangFileGenerator extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        // Every Compat puts the wood into these.
+        add("item_type.vsas.stick", "%s Stick");
+        for (String name : List.of("Ladder", "Lever", "Grindstone", "Torch", "Soul Torch", "Redstone Torch", "Campfire", "Soul Campfire", "Rail", "Powered Rail", "Detector Rail", "Activator Rail")) {
+            String type = name.toLowerCase(Locale.ROOT).replace(' ', '_');
+            add("block_type.vsas." + type, "%s " + name);
+            if (type.endsWith("torch")) add("block_type.vsas.wall_" + type, "%s " + name);
+        }
 
 
         // BLOCKS

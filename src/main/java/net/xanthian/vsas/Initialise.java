@@ -3,11 +3,13 @@ package net.xanthian.vsas;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.RegisterEvent;
 import net.xanthian.vsas.blocks.*;
+import net.xanthian.vsas.compat.EveryCompatModule;
 import net.xanthian.vsas.entity.EntityInit;
 import net.xanthian.vsas.items.*;
 import net.xanthian.vsas.util.*;
@@ -29,6 +31,9 @@ public class Initialise {
         MinecraftForge.EVENT_BUS.addListener(ModPOITypes::onServerAboutToStart);
         MinecraftForge.EVENT_BUS.addListener(ModRegistries::onFurnaceFuelBurnTime);
         MinecraftForge.EVENT_BUS.addListener(VillagerTrades::registerTrades);
+
+        // In a class of its own, as it cannot be loaded without Every Compat.
+        if (ModList.get().isLoaded("everycomp")) EveryCompatModule.register();
     }
 
     private void register(RegisterEvent event) {

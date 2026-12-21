@@ -16,7 +16,14 @@ java {
     withSourcesJar()
 }
 
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    // Every Compat and its library
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
 
 sourceSets {
     // Add the generated resources to the main source set
@@ -85,6 +92,9 @@ legacyForge {
 
 dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // Optional: variants for the woods of other mods
+    modCompileOnly "maven.modrinth:every-compat:${every_compat_version}"
+    modCompileOnly "maven.modrinth:moonlight:${moonlight_version}"
     // Mixin Extras
     compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.5'))
     jarJar(implementation('io.github.llamalad7:mixinextras-forge:0.5.5')) {
