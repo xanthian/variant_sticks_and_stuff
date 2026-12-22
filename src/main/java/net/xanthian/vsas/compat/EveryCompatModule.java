@@ -9,6 +9,7 @@ import net.mehvahdjukaar.every_compat.api.PaletteStrategy;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
+import net.mehvahdjukaar.every_compat.api.TextureInfo;
 import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceSink;
@@ -65,7 +66,7 @@ public class EveryCompatModule extends SimpleModule {
 
         // First, as the recipes of the others use them.
         var stickSet = ItemOnlyEntrySet.builder(WoodType.class, "stick", () -> Sticks.ACACIA_STICK, () -> VanillaWoodTypes.ACACIA, wood -> new Item(new Item.Properties()));
-        stickSet.addTexture(modRes("item/sticks/acacia_stick"), PaletteStrategies.PLANKS_STANDARD);
+        stickSet.addTexture(TextureInfo.of(modRes("item/sticks/acacia_stick")).setPalette(PaletteStrategies.PLANKS_STANDARD).noAnimation());
         stickSet.addTag(modRes("sticks"), Registries.ITEM);
         stickSet.addTag(Ids.parse("forge:rods/wooden"), Registries.ITEM);
         stickSet.setTabKey(modRes("variant_sticks_and_stuff"));
@@ -157,10 +158,13 @@ public class EveryCompatModule extends SimpleModule {
         set.addTag(modRes(name), Registries.ITEM);
     }
 
-    /** The mask covers what is not wood, such as flames and iron. */
+    /**
+     * The mask covers what is not wood, such as flames and iron. Animated planks are not copied: Every Compat leaves
+     * some of their frames unrecoloured, so the blocks flash between woods. A texture's own animation, like the
+     * campfire embers, stays.
+     */
     private void texture(SimpleEntrySet.Builder<WoodType, Block> set, String path, PaletteStrategy palette) {
-        ResourceLocation texture = modRes(path);
-        set.addTextureM(texture, modRes("mask/" + path), palette);
+        set.addTexture(TextureInfo.of(modRes(path), modRes("mask/" + path)).setPalette(palette).noAnimation());
     }
 
     // Every Compat keeps the folder of our ids ("ladders/acacia_ladder") in its file names but not in its block and item
