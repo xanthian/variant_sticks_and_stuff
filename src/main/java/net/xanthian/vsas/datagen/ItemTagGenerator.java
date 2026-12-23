@@ -246,6 +246,8 @@ public class ItemTagGenerator extends ItemTagsProvider {
         for (Item item : Sticks.MOD_STICKS.values()) {
             tag(ModItemTags.STICKS)
                     .add(item);
+            tag(ModItemTags.STICKS_WITH_TOOLS)
+                    .add(item);
             tag(Tags.Items.RODS_WOODEN)
                     .add(item);
         }

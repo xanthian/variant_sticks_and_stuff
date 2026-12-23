@@ -22,7 +22,7 @@
         "tag": "forge:rods/wooden"
       },
       "subtracted": {
-        "tag": "vsas:sticks"
+        "tag": "vsas:sticks_with_tools"
       }
     },
     "X": {
