@@ -13,6 +13,8 @@ import net.mehvahdjukaar.every_compat.api.TextureInfo;
 import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceSink;
+import net.mehvahdjukaar.moonlight.api.resources.textures.Palette;
+import net.mehvahdjukaar.moonlight.api.resources.textures.PaletteColor;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.minecraft.core.Direction;
@@ -57,6 +59,33 @@ public class EveryCompatModule extends SimpleModule {
     private final List<SimpleEntrySet<WoodType, Block>> blockSets = new ArrayList<>();
     private final List<SimpleEntrySet<WoodType, Block>> campfires = new ArrayList<>();
 
+    /**
+     * The wood's planks colours, leaving out specks: colours on under 4% of the planks, like Nemora's sparkles.
+     * Every Compat spreads every colour across the block, so a few bright specks became big pale streaks. Normal
+     * planks have no colour that rare, so they are unchanged.
+     */
+    private static final PaletteStrategy PLANKS_WITHOUT_SPECKS = PaletteStrategies.registerCached((type, manager) -> {
+        var planks = PaletteStrategies.PLANKS_STANDARD.getPaletteAndAnimation(type, manager);
+        return PaletteStrategy.PaletteAndAnimation.of(withoutSpecks(planks.palette()), planks.animation());
+    });
+
+    /** Copies of the palettes without their specks, keeping at least three colours. */
+    private static List<Palette> withoutSpecks(List<Palette> palettes) {
+        List<Palette> result = new ArrayList<>(palettes.size());
+        for (Palette palette : palettes) {
+            Palette copy = palette.copy();
+            int total = 0;
+            for (PaletteColor color : copy.getValues()) total += color.getOccurrence();
+            List<PaletteColor> specks = new ArrayList<>();
+            for (PaletteColor color : copy.getValues()) {
+                if (color.getOccurrence() * 25 < total) specks.add(color);
+            }
+            if (copy.size() - specks.size() >= 3) specks.forEach(copy::remove);
+            result.add(copy);
+        }
+        return result;
+    }
+
     public static void register() {
         EveryCompatAPI.registerModule(new EveryCompatModule());
     }
@@ -66,7 +95,7 @@ public class EveryCompatModule extends SimpleModule {
 
         // First, as the recipes of the others use them.
         var stickSet = ItemOnlyEntrySet.builder(WoodType.class, "stick", () -> Sticks.ACACIA_STICK, () -> VanillaWoodTypes.ACACIA, wood -> new Item(new Item.Properties()));
-        stickSet.addTexture(TextureInfo.of(modRes("item/sticks/acacia_stick")).setPalette(PaletteStrategies.PLANKS_STANDARD).noAnimation());
+        stickSet.addTexture(TextureInfo.of(modRes("item/sticks/acacia_stick")).setPalette(PLANKS_WITHOUT_SPECKS).noAnimation());
         stickSet.addTag(modRes("sticks"), Registries.ITEM);
         stickSet.addTag(Ids.parse("forge:rods/wooden"), Registries.ITEM);
         stickSet.setTabKey(modRes("variant_sticks_and_stuff"));
@@ -74,17 +103,17 @@ public class EveryCompatModule extends SimpleModule {
         this.sticks = this.addEntry(stickSet.build());
 
         var ladder = block("ladder", () -> Ladders.ACACIA_LADDER, wood -> new VariantLadderBlock());
-        texture(ladder, "block/ladders/acacia_ladder", PaletteStrategies.PLANKS_STANDARD);
+        texture(ladder, "block/ladders/acacia_ladder", PLANKS_WITHOUT_SPECKS);
         tag(ladder, "ladders");
         this.ladders = this.addBlocks(ladder);
 
         var lever = block("lever", () -> Levers.ACACIA_LEVER, wood -> new VariantLeverBlock());
-        texture(lever, "block/levers/acacia_lever", PaletteStrategies.PLANKS_STANDARD);
+        texture(lever, "block/levers/acacia_lever", PLANKS_WITHOUT_SPECKS);
         lever.addTag(modRes("levers"), Registries.ITEM);
         this.addBlocks(lever);
 
         var grindstone = block("grindstone", () -> Grindstones.ACACIA_GRINDSTONE, wood -> new VariantGrindstoneBlock());
-        texture(grindstone, "block/grindstones/acacia_grindstone_pivot", PaletteStrategies.PLANKS_STANDARD);
+        texture(grindstone, "block/grindstones/acacia_grindstone_pivot", PLANKS_WITHOUT_SPECKS);
         tag(grindstone, "grindstones");
         this.grindstones = this.addBlocks(grindstone);
 
@@ -112,17 +141,17 @@ public class EveryCompatModule extends SimpleModule {
 
         var set = block(name, standing, wood -> factory.get());
         set.addCustomItem((wood, block, properties) -> new StandingAndWallBlockItem(block, walls.blocks.get(wood), properties, Direction.DOWN));
-        texture(set, "block/torches/acacia_" + name, PaletteStrategies.PLANKS_STANDARD);
-        if (name.equals("redstone_torch")) texture(set, "block/torches/acacia_redstone_torch_off", PaletteStrategies.PLANKS_STANDARD);
+        texture(set, "block/torches/acacia_" + name, PLANKS_WITHOUT_SPECKS);
+        if (name.equals("redstone_torch")) texture(set, "block/torches/acacia_redstone_torch_off", PLANKS_WITHOUT_SPECKS);
         tag(set, tag);
         this.addBlocks(set);
     }
 
     private void campfire(String name, Supplier<Block> base, int fireDamage, Block vanilla, String tag) {
         var set = block(name, base, wood -> new VariantCampfireBlock(fireDamage, BlockBehaviour.Properties.copy(vanilla)));
-        texture(set, "block/campfires/acacia_campfire_log", PaletteStrategies.PLANKS_STANDARD);
-        texture(set, "block/campfires/acacia_" + name + "_log_lit", PaletteStrategies.PLANKS_STANDARD);
-        texture(set, "item/campfires/acacia_" + name, PaletteStrategies.PLANKS_STANDARD);
+        texture(set, "block/campfires/acacia_campfire_log", PLANKS_WITHOUT_SPECKS);
+        texture(set, "block/campfires/acacia_" + name + "_log_lit", PLANKS_WITHOUT_SPECKS);
+        texture(set, "item/campfires/acacia_" + name, PLANKS_WITHOUT_SPECKS);
         tag(set, tag);
         set.noDrops();
         this.campfires.add(this.addBlocks(set));
@@ -130,8 +159,8 @@ public class EveryCompatModule extends SimpleModule {
 
     private void rail(String name, Supplier<Block> base, Supplier<Block> factory, String secondTexture) {
         var set = block(name, base, wood -> factory.get());
-        texture(set, "block/rails/acacia_" + name, PaletteStrategies.PLANKS_STANDARD);
-        texture(set, "block/rails/acacia_" + name + secondTexture, PaletteStrategies.PLANKS_STANDARD);
+        texture(set, "block/rails/acacia_" + name, PLANKS_WITHOUT_SPECKS);
+        texture(set, "block/rails/acacia_" + name + secondTexture, PLANKS_WITHOUT_SPECKS);
         set.addTag(BlockTags.RAILS, Registries.BLOCK);
         set.addTag(ItemTags.RAILS, Registries.ITEM);
         this.addBlocks(set);
